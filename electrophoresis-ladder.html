@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrophoresis Ladder Reference &middot; DNA, RNA &amp; Protein</title>
+<meta name="description" content="Supplier-neutral ladder reference: a log-scaled band map and a simulated gel lane for each common DNA, RNA and protein electrophoresis ladder.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%230a1c30%27%2F%3E%3Cpath%20d%3D%27M21.9%2C3.0%2021.5%2C3.5%2020.5%2C4.0%2019.2%2C4.5%2017.7%2C5.0%2016.0%2C5.5%2014.3%2C6.0%2012.8%2C6.5%2011.5%2C7.0%2010.5%2C7.5%2010.1%2C8.0%2010.1%2C8.5%2010.5%2C9.0%2011.5%2C9.5%2012.8%2C10.0%2014.3%2C10.5%2016.0%2C11.0%2017.7%2C11.5%2019.2%2C12.0%2020.5%2C12.5%2021.5%2C13.0%2021.9%2C13.5%2021.9%2C14.0%2021.5%2C14.5%2020.5%2C15.0%2019.2%2C15.5%2017.7%2C16.0%2016.0%2C16.5%2014.3%2C17.0%2012.8%2C17.5%2011.5%2C18.0%2010.5%2C18.5%2010.1%2C19.0%2010.1%2C19.5%2010.5%2C20.0%2011.5%2C20.5%2012.8%2C21.0%2014.3%2C21.5%2016.0%2C22.0%2017.7%2C22.5%2019.2%2C23.0%2020.5%2C23.5%2021.5%2C24.0%2021.9%2C24.5%2021.9%2C25.0%2021.5%2C25.5%2020.5%2C26.0%2019.2%2C26.5%2017.7%2C27.0%2016.0%2C27.5%2014.3%2C28.0%2012.8%2C28.5%2011.5%2C29.0%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.1%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M10.1%2C3.0%2010.5%2C3.5%2011.5%2C4.0%2012.8%2C4.5%2014.3%2C5.0%2016.0%2C5.5%2017.7%2C6.0%2019.2%2C6.5%2020.5%2C7.0%2021.5%2C7.5%2021.9%2C8.0%2021.9%2C8.5%2021.5%2C9.0%2020.5%2C9.5%2019.2%2C10.0%2017.7%2C10.5%2016.0%2C11.0%2014.3%2C11.5%2012.8%2C12.0%2011.5%2C12.5%2010.5%2C13.0%2010.1%2C13.5%2010.1%2C14.0%2010.5%2C14.5%2011.5%2C15.0%2012.8%2C15.5%2014.3%2C16.0%2016.0%2C16.5%2017.7%2C17.0%2019.2%2C17.5%2020.5%2C18.0%2021.5%2C18.5%2021.9%2C19.0%2021.9%2C19.5%2021.5%2C20.0%2020.5%2C20.5%2019.2%2C21.0%2017.7%2C21.5%2016.0%2C22.0%2014.3%2C22.5%2012.8%2C23.0%2011.5%2C23.5%2010.5%2C24.0%2010.1%2C24.5%2010.1%2C25.0%2010.5%2C25.5%2011.5%2C26.0%2012.8%2C26.5%2014.3%2C27.0%2016.0%2C27.5%2017.7%2C28.0%2019.2%2C28.5%2020.5%2C29.0%27%20fill%3D%27none%27%20stroke%3D%27%237fa8cc%27%20stroke-width%3D%272.1%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electrophoresis ladder reference">
+<meta property="og:description" content="Log-scaled band maps and simulated gel lanes for common DNA, RNA and protein ladders - supplier-neutral.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Add these once the page is live, with an absolute URL to a 1200x630 image:
+<meta property="og:url" content="https://example.org/ladders/">
+<meta property="og:image" content="https://example.org/ladders/preview.png"> -->
+<style>
+  :root{
+    --ink:#0d1520; --body:#33404f; --muted:#6b7a8d; --line:#e2e7ee;
+    --navy:#0a1c30; --navy-2:#123452; --accent:#e0561a;
+    --bg:#f6f8fa; --card:#fff; --lane:#eef1f5; --band:#1c2531;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--ink); line-height:1.2; margin:0}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+  /* ---------- nav ---------- */
+  .navbar{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .navbar .wrap{display:flex; align-items:center; gap:6px; min-height:52px}
+  .brand{font-weight:700; color:var(--ink); font-size:14px; margin-right:auto; display:flex;
+    align-items:center; gap:8px}
+  .here{font-weight:600; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); padding-left:9px; margin-left:1px; border-left:1px solid var(--line)}
+  .here:empty{display:none}
+  .chip{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line);
+    background:#fff; color:var(--body); border-radius:999px; padding:4px 12px 4px 10px;
+    font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit;
+    transition:transform .15s, border-color .15s, background .15s, color .15s}
+  .chip:first-of-type{padding-left:13px}
+  .chip:hover{border-color:#b9c4d2; color:var(--ink); transform:translateY(-1px)}
+  @media (hover: none){
+    .chip{min-height:44px; padding-top:9px; padding-bottom:9px}
+    .finder input{min-height:44px}
+  }
+  .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip .n{font-size:10.5px; font-weight:700; opacity:.55}
+  .ico{width:17px; height:17px; flex:none; display:block; overflow:hidden}
+  .ico svg{width:100%; height:100%; display:block; overflow:hidden}
+
+  /* animated chip icons: one helix period is 12 units, so -12 loops seamlessly */
+  .ico-spin{animation:ico-scroll 3.4s linear infinite}
+  .ico-rna{animation-duration:2.7s}
+  @keyframes ico-scroll{from{transform:translateY(0)} to{transform:translateY(-12px)}}
+  .bead{transform-box:fill-box; transform-origin:center; animation:bead-pulse 2.4s ease-in-out infinite}
+  .bead:nth-child(2){animation-delay:.28s}
+  .bead:nth-child(3){animation-delay:.56s}
+  .bead:nth-child(4){animation-delay:.84s}
+  .bead:nth-child(5){animation-delay:1.12s}
+  @keyframes bead-pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.25)}}
+  .chip:hover .ico-spin{animation-duration:1.3s}
+  .chip:hover .bead{animation-duration:1.1s}
+
+  /* ---------- finder ---------- */
+  .finder{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:18px 0 0}
+  .finder label{font-size:12.5px; font-weight:600; color:var(--muted); letter-spacing:.04em}
+  .finder input{width:190px; padding:8px 12px; border:1px solid var(--line); border-radius:8px;
+    background:#fff; font:inherit; font-size:13.5px; color:var(--ink); transition:border-color .15s}
+  .finder input:focus{border-color:var(--ink); outline:none}
+  .finder .hint{font-size:12.5px; color:var(--muted)}
+  .finder .hint b{color:var(--ink)}
+
+  /* ---------- sections & cards ---------- */
+  .fam{padding:40px 0 4px; scroll-margin-top:64px}
+  .fam-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:20px;
+    padding-bottom:14px; border-bottom:2px solid var(--ink)}
+  .sec-num{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--accent); padding-top:6px}
+  .sec-num.sec-ico{display:inline-flex; align-items:flex-start; font-size:0; letter-spacing:0; padding-top:2px}
+  .sec-num.sec-ico svg{width:1.75rem; height:1.75rem; display:block; overflow:hidden}
+  .fam-head h2{font-size:clamp(20px,2.2vw,26px); letter-spacing:-.02em}
+  .fam-head p{margin:4px 0 0; color:var(--muted); max-width:70ch; font-size:13.5px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(430px,1fr)); gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 16px 14px; box-shadow:0 1px 2px rgba(13,21,32,.04);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, opacity .2s}
+  .card:hover{transform:translateY(-2px); border-color:#c9d3e0;
+    box-shadow:0 8px 22px rgba(13,21,32,.08)}
+  .card.dim{opacity:.22; filter:grayscale(1); transform:none; box-shadow:none}
+  .js .card.in.dim{opacity:.22; transform:none; filter:grayscale(1)}
+  .card.dim:hover{border-color:var(--line)}
+
+  .vis{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px}
+  .v{margin:0}
+  .v svg,.v img{width:100%; height:auto; display:block; border-radius:6px}
+  .v-gel img{background:#0a0d12; border:1px solid #d7dce4;
+    aspect-ratio:600 / 964}  /* reserve space before decode */
+  .v figcaption{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-align:center; margin-top:6px}
+  .v-map svg{cursor:crosshair; touch-action:pan-y}
+  .card h3{font-size:15px; letter-spacing:-.01em}
+  .perma{color:inherit; text-decoration:none}
+  .perma:hover{text-decoration:underline; text-decoration-color:#b9c4d2; text-underline-offset:3px}
+  .range{margin:4px 0 6px; font-variant-numeric:tabular-nums; font-weight:600;
+    color:var(--navy-2); font-size:13.5px}
+  .meta{margin:0; font-size:12px; color:var(--muted)}
+
+  /* ---------- band map internals ---------- */
+  .map .lane{fill:var(--lane)}
+  .map .grid{stroke:#dde2ea; stroke-width:.8}
+  .map .band{fill:var(--band); transition:fill .15s}
+  .map .band.ref{fill:#000}
+  .map .band.hit{fill:var(--accent)}
+  .map .lead{stroke:#c2cad5; stroke-width:.7}
+  .map text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; fill:var(--body)}
+  .map .sz{font-size:11px}
+  .map .sz.ref{font-weight:700; fill:var(--ink)}
+  .map .sz.hit{fill:var(--accent); font-weight:700}
+  .map .axis{font-size:8.5px; fill:var(--muted); letter-spacing:.04em}
+  .map .ruler{opacity:0; transition:opacity .12s; pointer-events:none}
+  .map .ruler.on{opacity:1}
+  .map .rl{stroke:var(--accent); stroke-width:1.4; stroke-dasharray:2 2}
+  .map .rlbg{fill:#0d1520}
+  .map .rlt{fill:#fff; font-size:9.5px; font-weight:700}
+
+  /* ---------- floating bits ---------- */
+  .to-top{position:fixed; right:22px; bottom:22px; z-index:40; width:42px; height:42px;
+    display:grid; place-items:center; border-radius:50%; border:1px solid var(--line);
+    background:#fff; color:var(--ink); cursor:pointer; box-shadow:0 6px 18px rgba(13,21,32,.14);
+    opacity:0; transform:translateY(10px); pointer-events:none;
+    transition:opacity .2s, transform .2s}
+  .to-top.show{opacity:1; transform:none; pointer-events:auto}
+  .to-top:hover{background:var(--ink); color:#fff}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); z-index:50;
+    background:var(--ink); color:#fff; font-size:13px; font-weight:600; padding:10px 16px;
+    border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* staggered reveal (progressive enhancement: only when JS runs) */
+  .js .card{opacity:0; transform:translateY(10px)}
+  .js .card.in{opacity:1; transform:none;
+    transition:opacity .45s ease, transform .45s ease, border-color .18s, box-shadow .18s}
+
+  @media (max-width:600px){
+    .brand span.txt{display:none}
+    .chip .n{display:none}
+    .chip{font-size:12px; padding-left:9px; padding-right:11px}
+    .here{display:none}
+    .navbar .wrap{overflow-x:auto; padding-right:12px}
+    .grid{grid-template-columns:1fr}
+    .vis{grid-template-columns:1fr; gap:16px}
+    .v{width:min(280px,100%); margin:0 auto}   /* explicit width: max-width alone collapses before image decode */
+    .finder input{width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .ico-spin,.bead{animation:none}
+    .js .card{opacity:1; transform:none}
+    .card,.to-top,.toast{transition:none}
+  }
+  @media print{
+    .navbar,.to-top,.toast,.finder,.tools-bar,.calib-drawer,.cmp-bar,.cmp-modal,.cmp-btn{display:none !important}
+    body{background:#fff}
+    .card{break-inside:avoid; box-shadow:none; opacity:1 !important; transform:none !important}
+    .grid{grid-template-columns:1fr}
+  }
+
+  /* ---------- ShodhaAstra upgrades: Dark Mode, Sample Overlay, Gel View, Compare, Estimator ---------- */
+  .tools-bar{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:12px 0 0; padding:10px 12px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px}
+  .tb-field{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .tb-field label{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.03em; white-space:nowrap}
+  .tb-field input{width:205px; padding:6px 10px; border:1px solid var(--line); border-radius:7px; background:var(--card);
+    color:var(--ink); font:inherit; font-size:13px}
+  .tb-field input:focus{border-color:var(--ink); outline:none}
+  .seg{display:inline-flex; background:var(--lane); border:1px solid var(--line); border-radius:8px; padding:2px; gap:2px}
+  .seg button{border:0; background:transparent; color:var(--body); font:inherit; font-size:12px; font-weight:600;
+    padding:4px 10px; border-radius:6px; cursor:pointer; white-space:nowrap}
+  .seg button.active{background:var(--ink); color:#fff}
+  .tool-btn{border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:12px;
+    font-weight:700; padding:6px 11px; border-radius:8px; cursor:pointer; white-space:nowrap}
+  .tool-btn:hover{border-color:#94a3b8}
+  .tool-btn.active{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* Gel view modes */
+  html[data-gel="invert"] .v-gel img{filter:invert(1) contrast(1.06); background:#fff; border-color:#cbd5e1}
+  html[data-gel="uv"] .v-gel img{filter:sepia(1) hue-rotate(176deg) saturate(2.5) brightness(1.08) contrast(1.12)}
+
+  /* Sample band overlay inside SVG band map */
+  .map .sm-line{stroke:#0ea5e9; stroke-width:2; stroke-dasharray:3 2}
+  .map .sm-dot{fill:#0ea5e9}
+  .map .sm-pill{fill:#0284c7}
+  .map .sm-txt{fill:#fff; font-size:8.5px; font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* Card footer: gel % recommendation + compare toggle */
+  .card-foot-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;
+    padding-top:8px; border-top:1px dashed var(--line); flex-wrap:wrap}
+  .gel-rec{font-size:11px; font-weight:700; color:var(--navy-2); background:var(--lane);
+    padding:2px 8px; border-radius:999px; white-space:nowrap}
+  .cmp-btn{border:1px solid var(--line); background:transparent; color:var(--body); font:inherit; font-size:11.5px;
+    font-weight:700; padding:3px 9px; border-radius:999px; cursor:pointer}
+  .cmp-btn:hover{border-color:var(--accent); color:var(--accent)}
+  .cmp-btn.active{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* Calibration drawer */
+  .calib-drawer{margin:12px 0 0; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:12px}
+  .calib-drawer[hidden]{display:none}
+  .calib-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr); gap:16px; align-items:start}
+  .calib-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .calib-head h3{font-size:14.5px; margin:0}
+  .calib-select,.calib-in{padding:6px 8px; border:1px solid var(--line); border-radius:7px; background:var(--card);
+    color:var(--ink); font:inherit; font-size:12.5px}
+  .calib-rows{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:10px 0}
+  .calib-row{display:flex; flex-direction:column; gap:2px; font-size:11px; font-weight:700; color:var(--muted)}
+  .calib-out{background:var(--lane); border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center}
+  .calib-out .big{font-size:24px; font-weight:800; color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .calib-out .sub{font-size:11.5px; color:var(--muted); margin-top:2px}
+  .calib-svg{width:100%; height:auto; display:block; margin-top:8px; background:var(--card); border:1px solid var(--line); border-radius:8px}
+
+  /* Sticky compare bar & modal */
+  .cmp-bar{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:45;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 14px; border-radius:999px;
+    background:var(--ink); color:#fff; box-shadow:0 12px 30px rgba(0,0,0,.28); font-size:12.5px; font-weight:600}
+  .cmp-bar[hidden]{display:none}
+  .cmp-bar button{border:0; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:700; cursor:pointer}
+  .cmp-bar .go{background:var(--accent); color:#fff}
+  .cmp-bar .clr{background:rgba(255,255,255,.16); color:#fff}
+  .cmp-modal{position:fixed; inset:0; z-index:60; background:rgba(9,13,22,.66); backdrop-filter:blur(4px);
+    display:grid; place-items:center; padding:16px}
+  .cmp-modal[hidden]{display:none}
+  .cmp-dialog{width:min(760px,100%); max-height:90vh; overflow:auto; background:var(--card); color:var(--body);
+    border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .cmp-dialog-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .cmp-dialog-head h3{font-size:16px; margin:0}
+
+  /* Dark mode */
+  html.dark{color-scheme:dark; --ink:#f8fafc; --body:#cbd5e1; --muted:#94a3b8; --line:#243044;
+    --navy:#0f172a; --navy-2:#7dd3fc; --bg:#090d16; --card:#111827; --lane:#1e293b; --band:#e2e8f0}
+  html.dark .navbar{background:rgba(15,23,42,.92)}
+  html.dark .chip{background:#111827; color:#cbd5e1; border-color:#243044}
+  html.dark .chip[aria-pressed="true"]{background:#6366f1; border-color:#6366f1; color:#fff}
+  html.dark .seg button.active{background:#6366f1; color:#fff}
+  html.dark .finder input{background:#1f2937; color:#f8fafc; border-color:#334155}
+  html.dark .map .grid{stroke:#334155}
+  html.dark .map .band.ref{fill:#38bdf8}
+  html.dark .map .lead{stroke:#475569}
+  html.dark .map .rlbg{fill:#6366f1}
+  html.dark .to-top{background:#1e293b; color:#f8fafc; border-color:#334155}
+  html.dark .v-gel img{border-color:#334155}
+  html.dark .cmp-bar{background:#1e293b; border:1px solid #475569}
+
+  @media (max-width:720px){
+    .calib-grid{grid-template-columns:1fr}
+    .tb-field input{width:100%}
+    .tb-field{width:100%}
+    .finder input,.tb-field input,.calib-select,.calib-in{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+
+<nav class="navbar" aria-label="Filter by molecule">
+  <div class="wrap">
+    <span class="brand"><span class="txt">Ladders</span><span class="here" id="here"></span></span>
+    <button class="chip" data-filter="all" aria-pressed="true">All <span class="n">14</span></button>
+    <button class="chip" data-filter="dna" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-spin ico-dna"><path d="M12.00,-12.00 13.40,-11.50 14.70,-11.00 15.82,-10.50 16.68,-10.00 17.22,-9.50 17.40,-9.00 17.22,-8.50 16.68,-8.00 15.82,-7.50 14.70,-7.00 13.40,-6.50 12.00,-6.00 10.60,-5.50 9.30,-5.00 8.18,-4.50 7.32,-4.00 6.78,-3.50 6.60,-3.00 6.78,-2.50 7.32,-2.00 8.18,-1.50 9.30,-1.00 10.60,-0.50 12.00,0.00 13.40,0.50 14.70,1.00 15.82,1.50 16.68,2.00 17.22,2.50 17.40,3.00 17.22,3.50 16.68,4.00 15.82,4.50 14.70,5.00 13.40,5.50 12.00,6.00 10.60,6.50 9.30,7.00 8.18,7.50 7.32,8.00 6.78,8.50 6.60,9.00 6.78,9.50 7.32,10.00 8.18,10.50 9.30,11.00 10.60,11.50 12.00,12.00 13.40,12.50 14.70,13.00 15.82,13.50 16.68,14.00 17.22,14.50 17.40,15.00 17.22,15.50 16.68,16.00 15.82,16.50 14.70,17.00 13.40,17.50 12.00,18.00 10.60,18.50 9.30,19.00 8.18,19.50 7.32,20.00 6.78,20.50 6.60,21.00 6.78,21.50 7.32,22.00 8.18,22.50 9.30,23.00 10.60,23.50 12.00,24.00 13.40,24.50 14.70,25.00 15.82,25.50 16.68,26.00 17.22,26.50 17.40,27.00 17.22,27.50 16.68,28.00 15.82,28.50 14.70,29.00 13.40,29.50 12.00,30.00 10.60,30.50 9.30,31.00 8.18,31.50 7.32,32.00 6.78,32.50 6.60,33.00 6.78,33.50 7.32,34.00 8.18,34.50 9.30,35.00 10.60,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.00,-12.00 10.60,-11.50 9.30,-11.00 8.18,-10.50 7.32,-10.00 6.78,-9.50 6.60,-9.00 6.78,-8.50 7.32,-8.00 8.18,-7.50 9.30,-7.00 10.60,-6.50 12.00,-6.00 13.40,-5.50 14.70,-5.00 15.82,-4.50 16.68,-4.00 17.22,-3.50 17.40,-3.00 17.22,-2.50 16.68,-2.00 15.82,-1.50 14.70,-1.00 13.40,-0.50 12.00,0.00 10.60,0.50 9.30,1.00 8.18,1.50 7.32,2.00 6.78,2.50 6.60,3.00 6.78,3.50 7.32,4.00 8.18,4.50 9.30,5.00 10.60,5.50 12.00,6.00 13.40,6.50 14.70,7.00 15.82,7.50 16.68,8.00 17.22,8.50 17.40,9.00 17.22,9.50 16.68,10.00 15.82,10.50 14.70,11.00 13.40,11.50 12.00,12.00 10.60,12.50 9.30,13.00 8.18,13.50 7.32,14.00 6.78,14.50 6.60,15.00 6.78,15.50 7.32,16.00 8.18,16.50 9.30,17.00 10.60,17.50 12.00,18.00 13.40,18.50 14.70,19.00 15.82,19.50 16.68,20.00 17.22,20.50 17.40,21.00 17.22,21.50 16.68,22.00 15.82,22.50 14.70,23.00 13.40,23.50 12.00,24.00 10.60,24.50 9.30,25.00 8.18,25.50 7.32,26.00 6.78,26.50 6.60,27.00 6.78,27.50 7.32,28.00 8.18,28.50 9.30,29.00 10.60,29.50 12.00,30.00 13.40,30.50 14.70,31.00 15.82,31.50 16.68,32.00 17.22,32.50 17.40,33.00 17.22,33.50 16.68,34.00 15.82,34.50 14.70,35.00 13.40,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><line x1="12.00" y1="-12.00" x2="12.00" y2="-12.00" opacity="0.12"/><line x1="16.68" y1="-8.00" x2="7.32" y2="-8.00" opacity="0.74"/><line x1="7.32" y1="-4.00" x2="16.68" y2="-4.00" opacity="0.74"/><line x1="12.00" y1="0.00" x2="12.00" y2="0.00" opacity="0.12"/><line x1="16.68" y1="4.00" x2="7.32" y2="4.00" opacity="0.74"/><line x1="7.32" y1="8.00" x2="16.68" y2="8.00" opacity="0.74"/><line x1="12.00" y1="12.00" x2="12.00" y2="12.00" opacity="0.12"/><line x1="16.68" y1="16.00" x2="7.32" y2="16.00" opacity="0.74"/><line x1="7.32" y1="20.00" x2="16.68" y2="20.00" opacity="0.74"/><line x1="12.00" y1="24.00" x2="12.00" y2="24.00" opacity="0.12"/><line x1="16.68" y1="28.00" x2="7.32" y2="28.00" opacity="0.74"/><line x1="7.32" y1="32.00" x2="16.68" y2="32.00" opacity="0.74"/><line x1="12.00" y1="36.00" x2="12.00" y2="36.00" opacity="0.12"/></g></g></svg></span>DNA <span class="n">7</span></button>
+    <button class="chip" data-filter="rna" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-spin ico-rna"><path d="M12.00,-12.00 13.40,-11.50 14.70,-11.00 15.82,-10.50 16.68,-10.00 17.22,-9.50 17.40,-9.00 17.22,-8.50 16.68,-8.00 15.82,-7.50 14.70,-7.00 13.40,-6.50 12.00,-6.00 10.60,-5.50 9.30,-5.00 8.18,-4.50 7.32,-4.00 6.78,-3.50 6.60,-3.00 6.78,-2.50 7.32,-2.00 8.18,-1.50 9.30,-1.00 10.60,-0.50 12.00,0.00 13.40,0.50 14.70,1.00 15.82,1.50 16.68,2.00 17.22,2.50 17.40,3.00 17.22,3.50 16.68,4.00 15.82,4.50 14.70,5.00 13.40,5.50 12.00,6.00 10.60,6.50 9.30,7.00 8.18,7.50 7.32,8.00 6.78,8.50 6.60,9.00 6.78,9.50 7.32,10.00 8.18,10.50 9.30,11.00 10.60,11.50 12.00,12.00 13.40,12.50 14.70,13.00 15.82,13.50 16.68,14.00 17.22,14.50 17.40,15.00 17.22,15.50 16.68,16.00 15.82,16.50 14.70,17.00 13.40,17.50 12.00,18.00 10.60,18.50 9.30,19.00 8.18,19.50 7.32,20.00 6.78,20.50 6.60,21.00 6.78,21.50 7.32,22.00 8.18,22.50 9.30,23.00 10.60,23.50 12.00,24.00 13.40,24.50 14.70,25.00 15.82,25.50 16.68,26.00 17.22,26.50 17.40,27.00 17.22,27.50 16.68,28.00 15.82,28.50 14.70,29.00 13.40,29.50 12.00,30.00 10.60,30.50 9.30,31.00 8.18,31.50 7.32,32.00 6.78,32.50 6.60,33.00 6.78,33.50 7.32,34.00 8.18,34.50 9.30,35.00 10.60,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><g fill="currentColor"><circle cx="12.00" cy="-12.00" r="1.15"/><circle cx="12.00" cy="-6.00" r="1.15"/><circle cx="12.00" cy="0.00" r="1.15"/><circle cx="12.00" cy="6.00" r="1.15"/><circle cx="12.00" cy="12.00" r="1.15"/><circle cx="12.00" cy="18.00" r="1.15"/><circle cx="12.00" cy="24.00" r="1.15"/><circle cx="12.00" cy="30.00" r="1.15"/><circle cx="12.00" cy="36.00" r="1.15"/></g></g></svg></span>RNA <span class="n">3</span></button>
+    <button class="chip" data-filter="prot" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4.6,16.4 9.6,8.6 15.0,15.2 19.8,7.8 21.0,16.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><g fill="currentColor"><circle class="bead" cx="4.6" cy="16.4" r="2.0"/><circle class="bead" cx="9.6" cy="8.6" r="2.0"/><circle class="bead" cx="15.0" cy="15.2" r="2.0"/><circle class="bead" cx="19.8" cy="7.8" r="2.0"/><circle class="bead" cx="21.0" cy="16.8" r="2.0"/></g></svg></span>Protein <span class="n">4</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="finder">
+    <label for="find">Find a band</label>
+    <input id="find" type="search" inputmode="decimal" autocomplete="off"
+           placeholder="e.g. 750, 1.5 kb, 100 kDa" aria-describedby="findhint">
+    <span class="hint" id="findhint">Type a size to dim the ladders that don&rsquo;t have it.</span>
+  </div>
+
+  <div class="tools-bar" role="region" aria-label="Interactive gel tools">
+    <div class="tb-field">
+      <label for="sampleBands">Preview my band(s)</label>
+      <input id="sampleBands" type="text" autocomplete="off" placeholder="e.g. 650 or 2400, 1100, 450">
+    </div>
+    <div class="tb-field">
+      <label>Gel view</label>
+      <div class="seg" id="gelViewSeg" role="group" aria-label="Gel image style">
+        <button type="button" data-gview="dark" class="active">Dark</button>
+        <button type="button" data-gview="invert">Inverted</button>
+        <button type="button" data-gview="uv">UV Blue</button>
+      </div>
+    </div>
+    <button type="button" class="tool-btn" id="btnCalibToggle" aria-expanded="false" aria-controls="calibDrawer">Size Estimator</button>
+  </div>
+
+  <section class="calib-drawer" id="calibDrawer" aria-label="Gel photo band size estimator" hidden>
+    <div class="calib-head">
+      <h3>Gel Photo Size Estimator (log<sub>10</sub> calibration curve)</h3>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label for="calibLadder" style="font-size:12px;font-weight:700;color:var(--muted);">Ladder:</label>
+        <select id="calibLadder" class="calib-select"></select>
+        <button type="button" class="tool-btn" id="calibClose">Close</button>
+      </div>
+    </div>
+    <p style="margin:0 0 8px;font-size:12px;color:var(--muted);">Enter measured migration distances (mm or px from the well) for at least 2 ladder bands, plus your unknown band distance.</p>
+    <div class="calib-grid">
+      <div>
+        <div class="calib-rows" id="calibRows"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <label for="calibUnknown" style="font-size:12px;font-weight:700;color:var(--ink);">Unknown band distance:</label>
+          <input id="calibUnknown" class="calib-in" type="number" step="any" min="0" placeholder="e.g. 34.5" style="width:120px;">
+        </div>
+      </div>
+      <div class="calib-out">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);">Estimated Band Size</div>
+        <div class="big" id="calibResult">-</div>
+        <div class="sub" id="calibR2">Enter 2+ band distances to fit curve</div>
+        <svg class="calib-svg" id="calibChart" viewBox="0 0 280 155" role="img" aria-label="Calibration curve plot"></svg>
+      </div>
+    </div>
+  </section>
+
+  
+    <section id="dna" class="fam" data-fam="dna" aria-labelledby="dna-h">
+      <header class="fam-head">
+        <span class="sec-num sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-spin ico-dna"><path d="M12.00,-12.00 13.40,-11.50 14.70,-11.00 15.82,-10.50 16.68,-10.00 17.22,-9.50 17.40,-9.00 17.22,-8.50 16.68,-8.00 15.82,-7.50 14.70,-7.00 13.40,-6.50 12.00,-6.00 10.60,-5.50 9.30,-5.00 8.18,-4.50 7.32,-4.00 6.78,-3.50 6.60,-3.00 6.78,-2.50 7.32,-2.00 8.18,-1.50 9.30,-1.00 10.60,-0.50 12.00,0.00 13.40,0.50 14.70,1.00 15.82,1.50 16.68,2.00 17.22,2.50 17.40,3.00 17.22,3.50 16.68,4.00 15.82,4.50 14.70,5.00 13.40,5.50 12.00,6.00 10.60,6.50 9.30,7.00 8.18,7.50 7.32,8.00 6.78,8.50 6.60,9.00 6.78,9.50 7.32,10.00 8.18,10.50 9.30,11.00 10.60,11.50 12.00,12.00 13.40,12.50 14.70,13.00 15.82,13.50 16.68,14.00 17.22,14.50 17.40,15.00 17.22,15.50 16.68,16.00 15.82,16.50 14.70,17.00 13.40,17.50 12.00,18.00 10.60,18.50 9.30,19.00 8.18,19.50 7.32,20.00 6.78,20.50 6.60,21.00 6.78,21.50 7.32,22.00 8.18,22.50 9.30,23.00 10.60,23.50 12.00,24.00 13.40,24.50 14.70,25.00 15.82,25.50 16.68,26.00 17.22,26.50 17.40,27.00 17.22,27.50 16.68,28.00 15.82,28.50 14.70,29.00 13.40,29.50 12.00,30.00 10.60,30.50 9.30,31.00 8.18,31.50 7.32,32.00 6.78,32.50 6.60,33.00 6.78,33.50 7.32,34.00 8.18,34.50 9.30,35.00 10.60,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.00,-12.00 10.60,-11.50 9.30,-11.00 8.18,-10.50 7.32,-10.00 6.78,-9.50 6.60,-9.00 6.78,-8.50 7.32,-8.00 8.18,-7.50 9.30,-7.00 10.60,-6.50 12.00,-6.00 13.40,-5.50 14.70,-5.00 15.82,-4.50 16.68,-4.00 17.22,-3.50 17.40,-3.00 17.22,-2.50 16.68,-2.00 15.82,-1.50 14.70,-1.00 13.40,-0.50 12.00,0.00 10.60,0.50 9.30,1.00 8.18,1.50 7.32,2.00 6.78,2.50 6.60,3.00 6.78,3.50 7.32,4.00 8.18,4.50 9.30,5.00 10.60,5.50 12.00,6.00 13.40,6.50 14.70,7.00 15.82,7.50 16.68,8.00 17.22,8.50 17.40,9.00 17.22,9.50 16.68,10.00 15.82,10.50 14.70,11.00 13.40,11.50 12.00,12.00 10.60,12.50 9.30,13.00 8.18,13.50 7.32,14.00 6.78,14.50 6.60,15.00 6.78,15.50 7.32,16.00 8.18,16.50 9.30,17.00 10.60,17.50 12.00,18.00 13.40,18.50 14.70,19.00 15.82,19.50 16.68,20.00 17.22,20.50 17.40,21.00 17.22,21.50 16.68,22.00 15.82,22.50 14.70,23.00 13.40,23.50 12.00,24.00 10.60,24.50 9.30,25.00 8.18,25.50 7.32,26.00 6.78,26.50 6.60,27.00 6.78,27.50 7.32,28.00 8.18,28.50 9.30,29.00 10.60,29.50 12.00,30.00 13.40,30.50 14.70,31.00 15.82,31.50 16.68,32.00 17.22,32.50 17.40,33.00 17.22,33.50 16.68,34.00 15.82,34.50 14.70,35.00 13.40,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><line x1="12.00" y1="-12.00" x2="12.00" y2="-12.00" opacity="0.12"/><line x1="16.68" y1="-8.00" x2="7.32" y2="-8.00" opacity="0.74"/><line x1="7.32" y1="-4.00" x2="16.68" y2="-4.00" opacity="0.74"/><line x1="12.00" y1="0.00" x2="12.00" y2="0.00" opacity="0.12"/><line x1="16.68" y1="4.00" x2="7.32" y2="4.00" opacity="0.74"/><line x1="7.32" y1="8.00" x2="16.68" y2="8.00" opacity="0.74"/><line x1="12.00" y1="12.00" x2="12.00" y2="12.00" opacity="0.12"/><line x1="16.68" y1="16.00" x2="7.32" y2="16.00" opacity="0.74"/><line x1="7.32" y1="20.00" x2="16.68" y2="20.00" opacity="0.74"/><line x1="12.00" y1="24.00" x2="12.00" y2="24.00" opacity="0.12"/><line x1="16.68" y1="28.00" x2="7.32" y2="28.00" opacity="0.74"/><line x1="7.32" y1="32.00" x2="16.68" y2="32.00" opacity="0.74"/><line x1="12.00" y1="36.00" x2="12.00" y2="36.00" opacity="0.12"/></g></g></svg></span>
+        <div>
+          <h2 id="dna-h">DNA ladders</h2>
+          <p>Double-stranded size markers for agarose gels: PCR products, plasmid digests, cloning checks.</p>
+        </div>
+      </header>
+      <div class="grid">
+      <article class="card" data-fam="dna" id="dna50"
+               data-min="50" data-max="1500"
+               data-unit="bp" data-sizes="1500,1200,1000,900,800,700,600,500,450,400,350,300,250,200,150,100,50">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 50 bp ladder, 1,500 to 50 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="288.3" x2="55" y2="288.3"/><line class="grid" x1="9" y1="56.8" x2="55" y2="56.8"/><rect class="band" data-sz="1500" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="1500" x="67" y="20.0">1,500</text><rect class="band" data-sz="1200" x="12" y="36.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="38.4" x2="63" y2="38.4"/><text class="sz" data-sz="1200" x="67" y="42.4">1,200</text><rect class="band" data-sz="1000" x="12" y="54.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="56.8" x2="63" y2="56.8"/><text class="sz" data-sz="1000" x="67" y="60.8">1,000</text><rect class="band" data-sz="900" x="12" y="65.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="67.4" x2="63" y2="69.3"/><text class="sz" data-sz="900" x="67" y="73.3">900</text><rect class="band" data-sz="800" x="12" y="77.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="79.2" x2="63" y2="81.8"/><text class="sz" data-sz="800" x="67" y="85.8">800</text><rect class="band" data-sz="700" x="12" y="90.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="92.6" x2="63" y2="94.3"/><text class="sz" data-sz="700" x="67" y="98.3">700</text><rect class="band" data-sz="600" x="12" y="106.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="108.1" x2="63" y2="108.1"/><text class="sz" data-sz="600" x="67" y="112.1">600</text><rect class="band ref" data-sz="500" x="12" y="123.0" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="126.5" x2="63" y2="126.5"/><text class="sz ref" data-sz="500" x="67" y="130.5">500</text><rect class="band" data-sz="450" x="12" y="135.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="137.1" x2="63" y2="139.0"/><text class="sz" data-sz="450" x="67" y="143.0">450</text><rect class="band" data-sz="400" x="12" y="146.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="148.9" x2="63" y2="151.5"/><text class="sz" data-sz="400" x="67" y="155.5">400</text><rect class="band" data-sz="350" x="12" y="160.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="162.3" x2="63" y2="164.0"/><text class="sz" data-sz="350" x="67" y="168.0">350</text><rect class="band" data-sz="300" x="12" y="175.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="177.8" x2="63" y2="177.8"/><text class="sz" data-sz="300" x="67" y="181.8">300</text><rect class="band" data-sz="250" x="12" y="194.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="196.2" x2="63" y2="196.2"/><text class="sz" data-sz="250" x="67" y="200.2">250</text><rect class="band ref" data-sz="200" x="12" y="215.1" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="218.6" x2="63" y2="218.6"/><text class="sz ref" data-sz="200" x="67" y="222.6">200</text><rect class="band" data-sz="150" x="12" y="245.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="247.5" x2="63" y2="247.5"/><text class="sz" data-sz="150" x="67" y="251.5">150</text><rect class="band" data-sz="100" x="12" y="286.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="288.3" x2="63" y2="288.3"/><text class="sz" data-sz="100" x="67" y="292.3">100</text><rect class="band" data-sz="50" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="50" x="67" y="362.0">50</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a 50 bp ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna50" title="Copy a link to this ladder">50 bp ladder</a></h3>
+        <p class="range">50 – 1,500 bp · agarose</p>
+        <p class="meta">17 bands &middot; highlighted bands: 500, 200</p>
+      </article>
+      <article class="card" data-fam="dna" id="dna100"
+               data-min="100" data-max="1000"
+               data-unit="bp" data-sizes="1000,900,800,700,600,500,400,300,200,100">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 100 bp ladder, 1,000 to 100 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="16.0" x2="55" y2="16.0"/><rect class="band ref" data-sz="1000" x="12" y="12.5" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz ref" data-sz="1000" x="67" y="20.0">1,000</text><rect class="band" data-sz="900" x="12" y="29.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="31.6" x2="63" y2="31.6"/><text class="sz" data-sz="900" x="67" y="35.6">900</text><rect class="band" data-sz="800" x="12" y="47.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="49.1" x2="63" y2="49.1"/><text class="sz" data-sz="800" x="67" y="53.1">800</text><rect class="band" data-sz="700" x="12" y="66.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="69.0" x2="63" y2="69.0"/><text class="sz" data-sz="700" x="67" y="73.0">700</text><rect class="band" data-sz="600" x="12" y="89.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="91.9" x2="63" y2="91.9"/><text class="sz" data-sz="600" x="67" y="95.9">600</text><rect class="band ref" data-sz="500" x="12" y="115.5" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="119.0" x2="63" y2="119.0"/><text class="sz ref" data-sz="500" x="67" y="123.0">500</text><rect class="band" data-sz="400" x="12" y="150.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="152.1" x2="63" y2="152.1"/><text class="sz" data-sz="400" x="67" y="156.1">400</text><rect class="band" data-sz="300" x="12" y="192.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="194.8" x2="63" y2="194.8"/><text class="sz" data-sz="300" x="67" y="198.8">300</text><rect class="band" data-sz="200" x="12" y="252.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="255.0" x2="63" y2="255.0"/><text class="sz" data-sz="200" x="67" y="259.0">200</text><rect class="band" data-sz="100" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="100" x="67" y="362.0">100</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a 100 bp ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna100" title="Copy a link to this ladder">100 bp ladder</a></h3>
+        <p class="range">100 – 1,000 bp · agarose</p>
+        <p class="meta">10 bands &middot; highlighted bands: 500, 1,000</p>
+      </article>
+      <article class="card" data-fam="dna" id="dna100x"
+               data-min="100" data-max="3000"
+               data-unit="bp" data-sizes="3000,2500,2000,1500,1200,1000,900,800,700,600,500,400,300,200,100">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 100 bp ladder, extended range, 3,000 to 100 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="126.5" x2="55" y2="126.5"/><rect class="band" data-sz="3000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="3000" x="67" y="20.0">3,000</text><rect class="band" data-sz="2500" x="12" y="32.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="34.3" x2="63" y2="34.3"/><text class="sz" data-sz="2500" x="67" y="38.3">2,500</text><rect class="band" data-sz="2000" x="12" y="54.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="56.8" x2="63" y2="56.8"/><text class="sz" data-sz="2000" x="67" y="60.8">2,000</text><rect class="band" data-sz="1500" x="12" y="83.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="85.7" x2="63" y2="85.7"/><text class="sz" data-sz="1500" x="67" y="89.7">1,500</text><rect class="band" data-sz="1200" x="12" y="106.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="108.1" x2="63" y2="108.1"/><text class="sz" data-sz="1200" x="67" y="112.1">1,200</text><rect class="band ref" data-sz="1000" x="12" y="123.0" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="126.5" x2="63" y2="126.5"/><text class="sz ref" data-sz="1000" x="67" y="130.5">1,000</text><rect class="band" data-sz="900" x="12" y="135.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="137.1" x2="63" y2="139.0"/><text class="sz" data-sz="900" x="67" y="143.0">900</text><rect class="band" data-sz="800" x="12" y="146.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="148.9" x2="63" y2="151.5"/><text class="sz" data-sz="800" x="67" y="155.5">800</text><rect class="band" data-sz="700" x="12" y="160.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="162.3" x2="63" y2="164.0"/><text class="sz" data-sz="700" x="67" y="168.0">700</text><rect class="band" data-sz="600" x="12" y="175.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="177.8" x2="63" y2="177.8"/><text class="sz" data-sz="600" x="67" y="181.8">600</text><rect class="band ref" data-sz="500" x="12" y="192.7" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="196.2" x2="63" y2="196.2"/><text class="sz ref" data-sz="500" x="67" y="200.2">500</text><rect class="band" data-sz="400" x="12" y="216.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="218.6" x2="63" y2="218.6"/><text class="sz" data-sz="400" x="67" y="222.6">400</text><rect class="band" data-sz="300" x="12" y="245.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="247.5" x2="63" y2="247.5"/><text class="sz" data-sz="300" x="67" y="251.5">300</text><rect class="band" data-sz="200" x="12" y="286.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="288.3" x2="63" y2="288.3"/><text class="sz" data-sz="200" x="67" y="292.3">200</text><rect class="band" data-sz="100" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="100" x="67" y="362.0">100</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,UklGRtQQAABXRUJQVlA4IMgQAABQcQCdASpcATACPhUIgkEhBPwEAFEtKXyPfdr5P6HxwC3k2VLp/rHhodXwNWL/q/Hf6eGf///z2isDL2/E8w5f/7OwdHbeY3r2/+zJ1U5fwl/b3qxPTD9ruvZzl4pfqJ94/GP8ptJx+MP4u8zzwv+Xf6jjJ+wfoc/p3+n5Zg6j/f+BR/p/UQ/sX+X/Nn+tCZqaULlZC70C/kWggWns2pIosyYCoXEYC/kUcAK7HSFAv5TjZmgjN/RJpj/Tdw/7ECjN2oVRqNBABVoqFlxNrJN98D09xLAOmcUwGi8EWN4FccJqPr6WVYAcI1Licy2eGKC9PPYou+yNYzKTXoXJmTZcq/zHWLkt2ucSY4iAovo6c4oLpWL447J2cPAlArNE+CKkItX/5OZSL5drMxpvy823B3+C60/nA5fTl7m7bsttw5jWoWLd8Rc6J8B7qW9TDA52B9Tf/MruuR1QmqJ4050gLeK3XEDhMXKl48EIPWrKpMj+vYFQHBTDm1Nk15umx5lpc81x4iaF8/B8udBz+mecpHMLbi+uWAnbzc3azXlLnEyDQMjV3uN43szZjyjeUY7r3SaEy/YDJmmRYjil3GAEpKB0TPb6AXMYh7Np2Nb7HGsz4OLjAapx95bu3PVhyGv2cYpjM00ssuofzo7z0hgJSw3ebsrGqmS0YpxYTrWvI3BlBp1pOUZ+Z0mOvSdUjFVZUfKMqSOur+LcYeVg8LQawuRpaSa4kv1n4I1AnpKbHOPePeLgxNYmozmbkCNBrbAUk2MCTmIuDZqL43na3PoX9O1czg63KthyyNUjEbijdbhjDIuas4BbZkigDTaYq6uuYwOfuqQeHKC/9N00gsczN8vtLYeqZrh85K9ouW83bkv0MrDOGATfRklAqS56fbM263QGmE378QSPZpxnzMEds+wiivdtOyK5M/HpR/44SHgiJNOSNzy0etrjaJFOr4NA8cKORRk/aWcSaGB0B7sBcOOFzGacR2bnD5QktVWAY1mMG30it2dRIwStJFYDdVgmszHLlp5+8FWYUBHRA4rS8d+q4fAwF9gmOiMopFkUh3TayHh2ZQAAqEjv85ikZAv5dTPO25lYzioWm+zty4aTOKhcGNP/qWRPBQ0YCOjXaM0YmIEx+pfwi8UFjK4tR//IBRymQ1XrVXs5cK7JUBhwI4YwnhUsi6eC7ryEOXWUEV5sPZxCMS245gu9Av5Fn84UPAAA/v9t+dTh+93zT67YLiCtTm2CCXwNkpzgZiBhDi+2Ip/nbrGaxV83klhXaGAMOyNFMVm/IFeon7TsEHqzlXEOlkqSkodYkdPbeAS6at2Cg9wT/LNrXCUa8Kwctc8qcsxZR8onE4KyGFXmEWuI401sILbg+Dyb5hQJrQIRBuy3ufkdT/isILqT9sGc3sj6xTtzCCIE0dLLtHZbEAB1o8H1z35SCiTmr+OOhAPczGNCTuzOdIFMvFIpDrMk67xjaDq/qQftLMiYwsqaBa4aSLRmOKWbU7IdJf1LF9hBu4QmWeNXAw++atHzOgBUsPZdn++x4WIPZWMi6FnDrR6EyO2wZj1VOUrdioDFnpO7UMhI/cYPJPD1U/Hb4BFrgR4Aj5g5f+aETmWrhovxyOIbKIFNSI1ef/uFZsj1icOznn5z/960BAVnIVTD5Q3u8NfSblBTNdRpeMLiaCE+qp0llgpoh47wGOtDvT7hUtpRjydixfUTdwP8uswRj6w2AgXuzswx76i0HW/xHptmwJdVC5kyNjDQ6TGmGIiDH2u+DG2Nm0YITJB/GxwC9E8ocKW61iv+4KTSHCgpW9lysgwVAzCo3bPdHimLeINkkE62fOAzb5HWbcwb+FcLq35a8rKay2hYM0OX5WKDFgX1bKFwjRRxGLhqUSsVlte9AZK5rMh1VQSDNYEofLqjx9/2TFKB/U30BTV2NJiA/E874dFUt0H8o1pt4A8QXHMedn8qqNckvJUdtvap/QX3hOU/YAVQib2/7MDEC/T9yoZsHwjXTpqpz0iM2AtdiJ50Z2MtdkknZkXcc9VnfGn9tBEsFqZ+v09cDr994s16NXFXXpMK+khr7SHNBO+mJwXEVusy9tOrA706JbssW9FGwpuywVxmRmU8oaYobl+v7kVGr9pboJQ1QGtw6bIhNyM9+ZTZlHbmfthamZiQqGgjsBX4IeLI2e3sbnGtxVjuiCjsInHG90t9//N2PnUjGqwP+/NJGnHdf3Szi0J2FZEeOjhqZwlv57wvWNP2fyHcykpougJDzBGRZYNMXV9U5+JRcI1TQKJWFg12souYX/ZBj70F4VXhDEXFkEFMh2pTwd2UE8ILdk7Xx3quFGCSXwpSmm1za1xVXjB2+iLL3dme2nyA4nd0Pe/WF9ZM+YA26TV30cP0/f3WyDSrrfqLLyqGkzYwQh1DZCPHmouGz8mUxXVm/Fwfkw2tZLJyZ0tvCYC6YMQgCWP4LfiK+XGyWWEnYeIpGcZOCYmJ70B2wQIG1TiTTK0tVVAyZ8BNkLmPlxRGuyTIho2L3gNspuxi9zkosz6hbBIWu8Spjzzn4j/GYA0j2af6gnYAoYoURbGzj3z8whd419bcG+uzlV6pB7BPwcLYppH7Ku7GZK9aGs45YR3pHwLmMD30DFpYOQzVPevHImkCIJbfGEBJO4MuVH5KsQ55I1Konx2IHcX+eBKXlf5JRrm//kRdzsVHcuMQN0p20FE8p5KlMGc57laDhfhCwxc0XRrMfXxDyY1F4oIbInIT8nbo0CVbqrq0epKxPjPC+THZxsltQGx4D/d4qLdWbXRxITP1swrdLpH5dAJ2Zb2C/FkZs5h5nQKYJQK9iq6NDr6eK6zgQO6CYpDPLR83/0+6hogmvxwd7BR8PB80+JKTHvct2NJRbHGGMBwcBINKEbyzKmKRhXxFWeoEeLH7hh4NV3N+xCxCHMr2jecLBrXWty6gF4ZhoHioG+j8optCPnnCJp2/OfxoDWufbCK/CHTvElCuGXL/kFXqYWWl3GES6UULBAp1MYjH+4EWCSJNsGFFmzJRQ0ekCmv2A/QoPNsv9HjgesjKLSOUmDVLtJddheVi6FFrihcL9G4551cabZyPdxX9QUl4UQ8m2/dNdVeB79xTn2NfPIDtMXKiMPfbUp1yf8DOQ/bWNtWCreDBhwkhVyBPVpbZudIequgdCPHnMNR49mvKy01aLgZpKda2or6YBG52v5myf4hgsUVxw2XrDdMyeRRj5sBg9253TJxlyGIR1shaVvi1nly0UZ9lwc+rIqXouJjWbQu3vfPDJAhdLW/DkeiqfeqjII0JOGJgZD+mK37R6sWN3bFz8TLfFq+rL+tT9CGi3802cYfe+Eqdfx0qr84Q2xweuf2oUoNskKZbuYBBnn8b4NDLzuEf4oDQqwLFRE+scEIfspfkZVx08vh9GWOk6L8sGgSjQvx+/197UY0s1Nhv7Sfhv9wIFQj788bonnXzHkVlXLrK9Q1zj2Iq7EtLjLAl7gjj970lznem/nYNTEmiWSnbY8veRDXhOc26EHrCbApx8mbjAzZrzhfKbrdGTEvb9BWLbjlNoczhkH36W9Zew6aaAQIDJez7ZlY2OTGePX3N15IpOcdoXAS2MCiaieWlTaAMVx1deXsMXLbRthnN/DZPYG+iNHwH/K5cGiGuMt3smvpxF0AEG2L0orYnTkVpCo0vPRxmNIq9HfNwO2xKQbRXrJ155oWeLfBn84cl1mdunjp7wHWeqX8aM2lgBC6TxRcWXUDtlLoKloZm/eiTileWDxkUa1vvlS5aleCu7CY88xbNMVCjaNzRYlIM8ycUAOk2NKcWcWm1cZxGxNe/kZNOtpA0CUwgAtb7NkUc60dUNdJLFAKMFkV6kNEtLvXBF2xrfYVMm69+Vt+mt/TuM53RiD2TYz295x15PERnM8IQesz2jNMZz5tDk33UYU0Lp4XpMYvtG/C6WhFdwNvgfbohG272PxMFe6J/QCI/H7KMNRUgczX+PpuF5b+Du9hvmLmEGliATnXgyKyngf7VdbdMd35+84DdJGFrJkuQF33MDr2tCoddyyYLYGKQh+WxWb9IoUeP/hD0J/454OXeEQ/upv5pbzQo6VaranZaub95W/bIITe9OXWyeZSPSR/aq/BOUjtMFwjl0OiEx6s7PGVXYE1oOfvCX/vCo1YDg86/s3oaaOjNbdhpONsi7G2T3XaJNurFy9zoe58MU0PedpNotMFrSIrGHqFEYWvJQaMgZt210xZmyFf4bTVfztha2dseHdAFnB+hskcL801q8V1RwATUzi06kKVSXAemzO2JN8ofz/tC3fKrmoQlPXpBnkzByAtLzOdeVVYFT4Dgf7q1nHn8jLixNmKytgiFTKyWTmHsscVwqYDTU0dib4zNQ7n6an4pMmiBKsqn6LRZmZoqM+GyCkb6HcxqEd2ITo9uVTw8gd4K9q7NT7/CkQInrqE2hbh1kwkrh3L5N/dIQfxySrNgf9AE47MZTEuN1B8Qd/iAlnVQLKR0DEQ2eAbjeaSx1K9Ybcn0Z0FwnQcOabPemWx7h/Ew2pmnv0SPgcxfdNtJVxtnBELHy+fASeuim9GONQmCwo/2b30T86C5TNGDA/xUApNpJk9T9x1PNmL3DIQnUxHHyHAKmA7GUrdRKNGPtiApz4+ylCMEBrPq37JnXWmiQjUquGjKGMvNFCT6K3ArIQJtndYlGB+7ftwoAnDudKmL5XGEUG5YYFOVXcHXHVBTQkctMdqJpeo0TV+N48+zwl9aidRrW+YOGF0/YVK/9KIf1wkKFJ/oAldLFJWX+SV+ocTGUd0l/gwC1iqZq9iEY9Uh5X2ozXNd+crtx3rH/ROwbpcc4jyoqi7RD5K/lxn0q64FDc0k2Zq0XjyvF6uIgKdB6B45dpktHI3uv9WKMesoIAdKWxFr9Lq3uqEZp2mULsDjgpTTrwdGRClkQmhrlQWzdBNxPGUW7XofV4Ddmq9xslSfjCipieSjVxoAA5zkcjWMkkjcYXttScnELa3Y+IIOeJ48eKGIqpXf7mn9O+eXVx6Z63KUMf4U/8lurmiQ3CtcGVbeANx8LfjPnECQNd/3GFrVjv4duA/dbz2VGqzX9RmbGlm2a2fly0xuMMWyFchyO+aDI61kqBXInmYALMh6b+no6CTNT1o7tw4tsqe6HimQ+R6x44OeQRHW0SHsJzFSs9w/czKZYRADdprYqDyormrTUb/d1moAAIjgSYItiktAR6mVh4TgISS836lnb4AAQfeSyFbTtI+hNzmqnMMmf2T7NEun1SQP4WYt0v/YeMYZINQHUpKzksAeI8HvFpPsewJ+aZkpEdXyfM0PvJL0+GJwP978bhfZbIsAa+B2tSJghTQoJtYAxdk3G2ZD0w91Qs4mPAs1QrgfGK0Co8DKLmgdR5cN8YzgijIiuRYFGyunq//Em+wqLFo0e8JagpvbvuIeeQuyNCCbJb9sI21PN9JvixY8f8ElKsE9HiB58L+j09rUB7l3xNpamu4ZBxIcf9zYm9f/4Zc5Wk+8XoQw2sfeLNhIsN8vkoioJLoo+AKaqXjWW3trfiwBcnIuSET4TXQ642DumYImFz2nuUYfS+Qk8l7TKMEYBK4qsWWiba5s1XfnFb8V+xAd+/XiubLWFXrUnIKdeV+jkAANkU+lz0GnaA8Bqkan+01nKmYYzdKn67szAwAA8I32JfaPrhnc7sr4CV5TRS4WjgOsnd3OH58De/NhYAA=" width="600" height="964" alt="Simulated gel lane of a 100 bp ladder, extended range" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna100x" title="Copy a link to this ladder">100 bp ladder, extended range</a></h3>
+        <p class="range">100 – 3,000 bp · agarose</p>
+        <p class="meta">15 bands &middot; highlighted bands: 500, 1,000</p>
+      </article>
+      <article class="card" data-fam="dna" id="dna1k"
+               data-min="250" data-max="10000"
+               data-unit="bp" data-sizes="10000,8000,6000,5000,4000,3000,2500,2000,1500,1250,1000,750,500,250">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 1 kb ladder, 10,000 to 250 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="229.5" x2="55" y2="229.5"/><line class="grid" x1="9" y1="16.0" x2="55" y2="16.0"/><rect class="band" data-sz="10000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="10000" x="67" y="20.0">10,000</text><rect class="band" data-sz="8000" x="12" y="34.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="36.7" x2="63" y2="36.7"/><text class="sz" data-sz="8000" x="67" y="40.7">8,000</text><rect class="band" data-sz="6000" x="12" y="61.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="63.4" x2="63" y2="63.4"/><text class="sz" data-sz="6000" x="67" y="67.4">6,000</text><rect class="band" data-sz="5000" x="12" y="78.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="80.3" x2="63" y2="80.3"/><text class="sz" data-sz="5000" x="67" y="84.3">5,000</text><rect class="band" data-sz="4000" x="12" y="98.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="101.0" x2="63" y2="101.0"/><text class="sz" data-sz="4000" x="67" y="105.0">4,000</text><rect class="band" data-sz="3000" x="12" y="125.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="127.6" x2="63" y2="127.6"/><text class="sz" data-sz="3000" x="67" y="131.6">3,000</text><rect class="band" data-sz="2500" x="12" y="142.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="144.5" x2="63" y2="144.5"/><text class="sz" data-sz="2500" x="67" y="148.5">2,500</text><rect class="band" data-sz="2000" x="12" y="163.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="165.2" x2="63" y2="165.2"/><text class="sz" data-sz="2000" x="67" y="169.2">2,000</text><rect class="band" data-sz="1500" x="12" y="189.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="191.9" x2="63" y2="191.9"/><text class="sz" data-sz="1500" x="67" y="195.9">1,500</text><rect class="band" data-sz="1250" x="12" y="206.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="208.8" x2="63" y2="208.8"/><text class="sz" data-sz="1250" x="67" y="212.8">1,250</text><rect class="band ref" data-sz="1000" x="12" y="226.0" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="229.5" x2="63" y2="229.5"/><text class="sz ref" data-sz="1000" x="67" y="233.5">1,000</text><rect class="band" data-sz="750" x="12" y="254.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="256.1" x2="63" y2="256.1"/><text class="sz" data-sz="750" x="67" y="260.1">750</text><rect class="band" data-sz="500" x="12" y="291.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="293.7" x2="63" y2="293.7"/><text class="sz" data-sz="500" x="67" y="297.7">500</text><rect class="band ref" data-sz="250" x="12" y="354.5" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz ref" data-sz="250" x="67" y="362.0">250</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a 1 kb ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna1k" title="Copy a link to this ladder">1 kb ladder</a></h3>
+        <p class="range">250 bp – 10 kb · agarose</p>
+        <p class="meta">14 bands &middot; highlighted bands: 1,000, 250</p>
+      </article>
+      <article class="card" data-fam="dna" id="dna1kx"
+               data-min="75" data-max="20000"
+               data-unit="bp" data-sizes="20000,10000,7000,5000,4000,3000,2000,1500,1000,700,500,400,300,200,75">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 1 kb ladder, extended range, 20,000 to 75 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="340.4" x2="55" y2="340.4"/><line class="grid" x1="9" y1="199.4" x2="55" y2="199.4"/><line class="grid" x1="9" y1="58.4" x2="55" y2="58.4"/><rect class="band" data-sz="20000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="20000" x="67" y="20.0">20,000</text><rect class="band" data-sz="10000" x="12" y="56.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="58.4" x2="63" y2="58.4"/><text class="sz" data-sz="10000" x="67" y="62.4">10,000</text><rect class="band" data-sz="7000" x="12" y="78.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="80.3" x2="63" y2="80.3"/><text class="sz" data-sz="7000" x="67" y="84.3">7,000</text><rect class="band ref" data-sz="5000" x="12" y="97.4" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="100.9" x2="63" y2="100.9"/><text class="sz ref" data-sz="5000" x="67" y="104.9">5,000</text><rect class="band" data-sz="4000" x="12" y="112.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="114.5" x2="63" y2="114.5"/><text class="sz" data-sz="4000" x="67" y="118.5">4,000</text><rect class="band" data-sz="3000" x="12" y="130.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="132.2" x2="63" y2="132.2"/><text class="sz" data-sz="3000" x="67" y="136.2">3,000</text><rect class="band" data-sz="2000" x="12" y="154.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="157.0" x2="63" y2="157.0"/><text class="sz" data-sz="2000" x="67" y="161.0">2,000</text><rect class="band ref" data-sz="1500" x="12" y="171.1" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="174.6" x2="63" y2="174.6"/><text class="sz ref" data-sz="1500" x="67" y="178.6">1,500</text><rect class="band" data-sz="1000" x="12" y="197.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="199.4" x2="63" y2="199.4"/><text class="sz" data-sz="1000" x="67" y="203.4">1,000</text><rect class="band" data-sz="700" x="12" y="219.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="221.2" x2="63" y2="221.2"/><text class="sz" data-sz="700" x="67" y="225.2">700</text><rect class="band ref" data-sz="500" x="12" y="238.3" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="241.8" x2="63" y2="241.8"/><text class="sz ref" data-sz="500" x="67" y="245.8">500</text><rect class="band" data-sz="400" x="12" y="253.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="255.5" x2="63" y2="255.5"/><text class="sz" data-sz="400" x="67" y="259.5">400</text><rect class="band" data-sz="300" x="12" y="271.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="273.1" x2="63" y2="273.1"/><text class="sz" data-sz="300" x="67" y="277.1">300</text><rect class="band" data-sz="200" x="12" y="295.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="297.9" x2="63" y2="297.9"/><text class="sz" data-sz="200" x="67" y="301.9">200</text><rect class="band" data-sz="75" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="75" x="67" y="362.0">75</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a 1 kb ladder, extended range" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna1kx" title="Copy a link to this ladder">1 kb ladder, extended range</a></h3>
+        <p class="range">75 bp – 20 kb · agarose</p>
+        <p class="meta">15 bands &middot; highlighted bands: 5,000, 1,500, 500</p>
+      </article>
+      <article class="card" data-fam="dna" id="dna1kb"
+               data-min="500" data-max="10000"
+               data-unit="bp" data-sizes="10000,8000,6000,5000,4000,3000,2000,1500,1000,500">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a 1 kb ladder, 0.5 – 10 kb, 10,000 to 500 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="278.9" x2="55" y2="278.9"/><line class="grid" x1="9" y1="16.0" x2="55" y2="16.0"/><rect class="band" data-sz="10000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="10000" x="67" y="20.0">10,000</text><rect class="band" data-sz="8000" x="12" y="39.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="41.5" x2="63" y2="41.5"/><text class="sz" data-sz="8000" x="67" y="45.5">8,000</text><rect class="band" data-sz="6000" x="12" y="72.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="74.3" x2="63" y2="74.3"/><text class="sz" data-sz="6000" x="67" y="78.3">6,000</text><rect class="band" data-sz="5000" x="12" y="93.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="95.1" x2="63" y2="95.1"/><text class="sz" data-sz="5000" x="67" y="99.1">5,000</text><rect class="band" data-sz="4000" x="12" y="118.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="120.6" x2="63" y2="120.6"/><text class="sz" data-sz="4000" x="67" y="124.6">4,000</text><rect class="band" data-sz="3000" x="12" y="151.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="153.4" x2="63" y2="153.4"/><text class="sz" data-sz="3000" x="67" y="157.4">3,000</text><rect class="band" data-sz="2000" x="12" y="197.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="199.7" x2="63" y2="199.7"/><text class="sz" data-sz="2000" x="67" y="203.7">2,000</text><rect class="band" data-sz="1500" x="12" y="230.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="232.6" x2="63" y2="232.6"/><text class="sz" data-sz="1500" x="67" y="236.6">1,500</text><rect class="band ref" data-sz="1000" x="12" y="275.4" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="278.9" x2="63" y2="278.9"/><text class="sz ref" data-sz="1000" x="67" y="282.9">1,000</text><rect class="band" data-sz="500" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="500" x="67" y="362.0">500</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a 1 kb ladder, 0.5 – 10 kb" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#dna1kb" title="Copy a link to this ladder">1 kb ladder, 0.5 – 10 kb</a></h3>
+        <p class="range">500 bp – 10 kb · agarose</p>
+        <p class="meta">10 bands &middot; highlighted bands: 1,000</p>
+      </article>
+      <article class="card" data-fam="dna" id="lam"
+               data-min="125" data-max="23130"
+               data-unit="bp" data-sizes="23130,9416,6557,4361,2322,2027,564,125">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Lambda phage / HindIII digest, 23,130 to 125 bp"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="221.8" x2="55" y2="221.8"/><line class="grid" x1="9" y1="70.9" x2="55" y2="70.9"/><rect class="band" data-sz="23130" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="23130" x="67" y="20.0">23,130</text><rect class="band" data-sz="9416" x="12" y="72.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="74.9" x2="63" y2="74.9"/><text class="sz" data-sz="9416" x="67" y="78.9">9,416</text><rect class="band" data-sz="6557" x="12" y="96.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="98.6" x2="63" y2="98.6"/><text class="sz" data-sz="6557" x="67" y="102.6">6,557</text><rect class="band" data-sz="4361" x="12" y="123.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="125.3" x2="63" y2="125.3"/><text class="sz" data-sz="4361" x="67" y="129.3">4,361</text><rect class="band" data-sz="2322" x="12" y="164.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="166.6" x2="63" y2="166.6"/><text class="sz" data-sz="2322" x="67" y="170.6">2,322</text><rect class="band" data-sz="2027" x="12" y="173.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="175.5" x2="63" y2="179.1"/><text class="sz" data-sz="2027" x="67" y="183.1">2,027</text><rect class="band" data-sz="564" x="12" y="257.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="259.3" x2="63" y2="259.3"/><text class="sz" data-sz="564" x="67" y="263.3">564</text><rect class="band" data-sz="125" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="125" x="67" y="362.0">125</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a Lambda phage / HindIII digest" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#lam" title="Copy a link to this ladder">Lambda phage / HindIII digest</a></h3>
+        <p class="range">125 bp – 23 kb · agarose</p>
+        <p class="meta">8 bands &middot; highlighted bands: none</p>
+      </article></div>
+    </section>
+    <section id="rna" class="fam" data-fam="rna" aria-labelledby="rna-h">
+      <header class="fam-head">
+        <span class="sec-num sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ico-spin ico-rna"><path d="M12.00,-12.00 13.40,-11.50 14.70,-11.00 15.82,-10.50 16.68,-10.00 17.22,-9.50 17.40,-9.00 17.22,-8.50 16.68,-8.00 15.82,-7.50 14.70,-7.00 13.40,-6.50 12.00,-6.00 10.60,-5.50 9.30,-5.00 8.18,-4.50 7.32,-4.00 6.78,-3.50 6.60,-3.00 6.78,-2.50 7.32,-2.00 8.18,-1.50 9.30,-1.00 10.60,-0.50 12.00,0.00 13.40,0.50 14.70,1.00 15.82,1.50 16.68,2.00 17.22,2.50 17.40,3.00 17.22,3.50 16.68,4.00 15.82,4.50 14.70,5.00 13.40,5.50 12.00,6.00 10.60,6.50 9.30,7.00 8.18,7.50 7.32,8.00 6.78,8.50 6.60,9.00 6.78,9.50 7.32,10.00 8.18,10.50 9.30,11.00 10.60,11.50 12.00,12.00 13.40,12.50 14.70,13.00 15.82,13.50 16.68,14.00 17.22,14.50 17.40,15.00 17.22,15.50 16.68,16.00 15.82,16.50 14.70,17.00 13.40,17.50 12.00,18.00 10.60,18.50 9.30,19.00 8.18,19.50 7.32,20.00 6.78,20.50 6.60,21.00 6.78,21.50 7.32,22.00 8.18,22.50 9.30,23.00 10.60,23.50 12.00,24.00 13.40,24.50 14.70,25.00 15.82,25.50 16.68,26.00 17.22,26.50 17.40,27.00 17.22,27.50 16.68,28.00 15.82,28.50 14.70,29.00 13.40,29.50 12.00,30.00 10.60,30.50 9.30,31.00 8.18,31.50 7.32,32.00 6.78,32.50 6.60,33.00 6.78,33.50 7.32,34.00 8.18,34.50 9.30,35.00 10.60,35.50 12.00,36.00" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><g fill="currentColor"><circle cx="12.00" cy="-12.00" r="1.15"/><circle cx="12.00" cy="-6.00" r="1.15"/><circle cx="12.00" cy="0.00" r="1.15"/><circle cx="12.00" cy="6.00" r="1.15"/><circle cx="12.00" cy="12.00" r="1.15"/><circle cx="12.00" cy="18.00" r="1.15"/><circle cx="12.00" cy="24.00" r="1.15"/><circle cx="12.00" cy="30.00" r="1.15"/><circle cx="12.00" cy="36.00" r="1.15"/></g></g></svg></span>
+        <div>
+          <h2 id="rna-h">RNA ladders</h2>
+          <p>Single-stranded markers, run on denaturing (formaldehyde or glyoxal) gels.</p>
+        </div>
+      </header>
+      <div class="grid">
+      <article class="card" data-fam="rna" id="rna_hi"
+               data-min="200" data-max="6000"
+               data-unit="nt" data-sizes="6000,4000,3000,2000,1500,1000,500,200">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a RNA ladder, high range, 6,000 to 200 nt"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="196.2" x2="55" y2="196.2"/><rect class="band" data-sz="6000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="6000" x="67" y="20.0">6,000</text><rect class="band" data-sz="4000" x="12" y="54.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="56.8" x2="63" y2="56.8"/><text class="sz" data-sz="4000" x="67" y="60.8">4,000</text><rect class="band" data-sz="3000" x="12" y="83.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="85.7" x2="63" y2="85.7"/><text class="sz" data-sz="3000" x="67" y="89.7">3,000</text><rect class="band" data-sz="2000" x="12" y="124.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="126.5" x2="63" y2="126.5"/><text class="sz" data-sz="2000" x="67" y="130.5">2,000</text><rect class="band" data-sz="1500" x="12" y="153.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="155.4" x2="63" y2="155.4"/><text class="sz" data-sz="1500" x="67" y="159.4">1,500</text><rect class="band" data-sz="1000" x="12" y="194.1" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="196.2" x2="63" y2="196.2"/><text class="sz" data-sz="1000" x="67" y="200.2">1,000</text><rect class="band" data-sz="500" x="12" y="263.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="265.9" x2="63" y2="265.9"/><text class="sz" data-sz="500" x="67" y="269.9">500</text><rect class="band" data-sz="200" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="200" x="67" y="362.0">200</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a RNA ladder, high range" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#rna_hi" title="Copy a link to this ladder">RNA ladder, high range</a></h3>
+        <p class="range">200 – 6,000 nt · denaturing</p>
+        <p class="meta">8 bands &middot; highlighted bands: none</p>
+      </article>
+      <article class="card" data-fam="rna" id="rna_ss"
+               data-min="500" data-max="9000"
+               data-unit="nt" data-sizes="9000,7000,5000,3000,2000,1000,500">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Single-stranded RNA ladder, 9,000 to 500 nt"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="276.0" x2="55" y2="276.0"/><rect class="band" data-sz="9000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="9000" x="67" y="20.0">9,000</text><rect class="band" data-sz="7000" x="12" y="43.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="45.7" x2="63" y2="45.7"/><text class="sz" data-sz="7000" x="67" y="49.7">7,000</text><rect class="band" data-sz="5000" x="12" y="83.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="85.5" x2="63" y2="85.5"/><text class="sz" data-sz="5000" x="67" y="89.5">5,000</text><rect class="band" data-sz="3000" x="12" y="143.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="146.0" x2="63" y2="146.0"/><text class="sz" data-sz="3000" x="67" y="150.0">3,000</text><rect class="band" data-sz="2000" x="12" y="191.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="194.0" x2="63" y2="194.0"/><text class="sz" data-sz="2000" x="67" y="198.0">2,000</text><rect class="band" data-sz="1000" x="12" y="273.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="276.0" x2="63" y2="276.0"/><text class="sz" data-sz="1000" x="67" y="280.0">1,000</text><rect class="band" data-sz="500" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="500" x="67" y="362.0">500</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a Single-stranded RNA ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#rna_ss" title="Copy a link to this ladder">Single-stranded RNA ladder</a></h3>
+        <p class="range">500 – 9,000 nt · denaturing</p>
+        <p class="meta">7 bands &middot; highlighted bands: none</p>
+      </article>
+      <article class="card" data-fam="rna" id="rna_lo"
+               data-min="100" data-max="1000"
+               data-unit="nt" data-sizes="1000,800,600,500,400,300,200,100">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a RNA ladder, low range, 1,000 to 100 nt"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="16.0" x2="55" y2="16.0"/><rect class="band" data-sz="1000" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="1000" x="67" y="20.0">1,000</text><rect class="band" data-sz="800" x="12" y="47.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="49.1" x2="63" y2="49.1"/><text class="sz" data-sz="800" x="67" y="53.1">800</text><rect class="band" data-sz="600" x="12" y="89.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="91.9" x2="63" y2="91.9"/><text class="sz" data-sz="600" x="67" y="95.9">600</text><rect class="band" data-sz="500" x="12" y="116.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="119.0" x2="63" y2="119.0"/><text class="sz" data-sz="500" x="67" y="123.0">500</text><rect class="band" data-sz="400" x="12" y="150.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="152.1" x2="63" y2="152.1"/><text class="sz" data-sz="400" x="67" y="156.1">400</text><rect class="band" data-sz="300" x="12" y="192.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="194.8" x2="63" y2="194.8"/><text class="sz" data-sz="300" x="67" y="198.8">300</text><rect class="band" data-sz="200" x="12" y="252.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="255.0" x2="63" y2="255.0"/><text class="sz" data-sz="200" x="67" y="259.0">200</text><rect class="band" data-sz="100" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="100" x="67" y="362.0">100</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a RNA ladder, low range" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#rna_lo" title="Copy a link to this ladder">RNA ladder, low range</a></h3>
+        <p class="range">100 – 1,000 nt · denaturing</p>
+        <p class="meta">8 bands &middot; highlighted bands: none</p>
+      </article></div>
+    </section>
+    <section id="prot" class="fam" data-fam="prot" aria-labelledby="prot-h">
+      <header class="fam-head">
+        <span class="sec-num sec-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4.6,16.4 9.6,8.6 15.0,15.2 19.8,7.8 21.0,16.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><g fill="currentColor"><circle class="bead" cx="4.6" cy="16.4" r="2.0"/><circle class="bead" cx="9.6" cy="8.6" r="2.0"/><circle class="bead" cx="15.0" cy="15.2" r="2.0"/><circle class="bead" cx="19.8" cy="7.8" r="2.0"/><circle class="bead" cx="21.0" cy="16.8" r="2.0"/></g></svg></span>
+        <div>
+          <h2 id="prot-h">Protein ladders</h2>
+          <p>Molecular-weight standards for SDS-PAGE and for checking Western blot transfer.</p>
+        </div>
+      </header>
+      <div class="grid">
+      <article class="card" data-fam="prot" id="prot_180"
+               data-min="10" data-max="180"
+               data-unit="kDa" data-sizes="180,130,100,70,55,40,35,25,15,10">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Prestained protein ladder, 180 to 10 kDa"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="85.5" x2="55" y2="85.5"/><rect class="band" data-sz="180" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="180" x="67" y="20.0">180</text><rect class="band" data-sz="130" x="12" y="52.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="54.5" x2="63" y2="54.5"/><text class="sz" data-sz="130" x="67" y="58.5">130</text><rect class="band" data-sz="100" x="12" y="83.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="85.5" x2="63" y2="85.5"/><text class="sz" data-sz="100" x="67" y="89.5">100</text><rect class="band ref" data-sz="70" x="12" y="124.3" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="127.8" x2="63" y2="127.8"/><text class="sz ref" data-sz="70" x="67" y="131.8">70</text><rect class="band" data-sz="55" x="12" y="154.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="156.3" x2="63" y2="156.3"/><text class="sz" data-sz="55" x="67" y="160.3">55</text><rect class="band" data-sz="40" x="12" y="191.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="194.0" x2="63" y2="194.0"/><text class="sz" data-sz="40" x="67" y="198.0">40</text><rect class="band" data-sz="35" x="12" y="207.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="209.8" x2="63" y2="209.8"/><text class="sz" data-sz="35" x="67" y="213.8">35</text><rect class="band" data-sz="25" x="12" y="247.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="249.6" x2="63" y2="249.6"/><text class="sz" data-sz="25" x="67" y="253.6">25</text><rect class="band" data-sz="15" x="12" y="307.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="310.0" x2="63" y2="310.0"/><text class="sz" data-sz="15" x="67" y="314.0">15</text><rect class="band" data-sz="10" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="10" x="67" y="362.0">10</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a Prestained protein ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#prot_180" title="Copy a link to this ladder">Prestained protein ladder</a></h3>
+        <p class="range">10 – 180 kDa · SDS-PAGE</p>
+        <p class="meta">10 bands &middot; highlighted bands: 70</p>
+      </article>
+      <article class="card" data-fam="prot" id="prot_250"
+               data-min="10" data-max="250"
+               data-unit="kDa" data-sizes="250,130,100,70,55,35,25,15,10">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Prestained protein ladder, wide, 250 to 10 kDa"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="113.4" x2="55" y2="113.4"/><rect class="band" data-sz="250" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="250" x="67" y="20.0">250</text><rect class="band" data-sz="130" x="12" y="83.4" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="85.5" x2="63" y2="85.5"/><text class="sz" data-sz="130" x="67" y="89.5">130</text><rect class="band" data-sz="100" x="12" y="111.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="113.4" x2="63" y2="113.4"/><text class="sz" data-sz="100" x="67" y="117.4">100</text><rect class="band" data-sz="70" x="12" y="149.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="151.3" x2="63" y2="151.3"/><text class="sz" data-sz="70" x="67" y="155.3">70</text><rect class="band" data-sz="55" x="12" y="174.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="176.9" x2="63" y2="176.9"/><text class="sz" data-sz="55" x="67" y="180.9">55</text><rect class="band" data-sz="35" x="12" y="222.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="224.9" x2="63" y2="224.9"/><text class="sz" data-sz="35" x="67" y="228.9">35</text><rect class="band" data-sz="25" x="12" y="258.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="260.6" x2="63" y2="260.6"/><text class="sz" data-sz="25" x="67" y="264.6">25</text><rect class="band" data-sz="15" x="12" y="312.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="314.9" x2="63" y2="314.9"/><text class="sz" data-sz="15" x="67" y="318.9">15</text><rect class="band" data-sz="10" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="10" x="67" y="362.0">10</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a Prestained protein ladder, wide" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#prot_250" title="Copy a link to this ladder">Prestained protein ladder, wide</a></h3>
+        <p class="range">10 – 250 kDa · SDS-PAGE</p>
+        <p class="meta">9 bands &middot; highlighted bands: none</p>
+      </article>
+      <article class="card" data-fam="prot" id="prot_dual"
+               data-min="10" data-max="250"
+               data-unit="kDa" data-sizes="250,150,100,75,50,37,25,20,15,10">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Dual-colour prestained ladder, 250 to 10 kDa"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="113.4" x2="55" y2="113.4"/><rect class="band" data-sz="250" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="250" x="67" y="20.0">250</text><rect class="band" data-sz="150" x="12" y="68.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="70.3" x2="63" y2="70.3"/><text class="sz" data-sz="150" x="67" y="74.3">150</text><rect class="band" data-sz="100" x="12" y="111.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="113.4" x2="63" y2="113.4"/><text class="sz" data-sz="100" x="67" y="117.4">100</text><rect class="band ref" data-sz="75" x="12" y="140.4" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="143.9" x2="63" y2="143.9"/><text class="sz ref" data-sz="75" x="67" y="147.9">75</text><rect class="band" data-sz="50" x="12" y="184.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="187.0" x2="63" y2="187.0"/><text class="sz" data-sz="50" x="67" y="191.0">50</text><rect class="band" data-sz="37" x="12" y="216.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="219.0" x2="63" y2="219.0"/><text class="sz" data-sz="37" x="67" y="223.0">37</text><rect class="band ref" data-sz="25" x="12" y="257.1" width="40" height="7.0" rx="1"/><line class="lead" x1="55" y1="260.6" x2="63" y2="260.6"/><text class="sz ref" data-sz="25" x="67" y="264.6">25</text><rect class="band" data-sz="20" x="12" y="282.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="284.4" x2="63" y2="284.4"/><text class="sz" data-sz="20" x="67" y="288.4">20</text><rect class="band" data-sz="15" x="12" y="312.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="314.9" x2="63" y2="314.9"/><text class="sz" data-sz="15" x="67" y="318.9">15</text><rect class="band" data-sz="10" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="10" x="67" y="362.0">10</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,UklGRkAMAABXRUJQVlA4IDQMAAAQdACdASpcATACPhUKhEEhBNslCwQAUSzt3wvSrIupye3g/Putt0/7n/K/8d9Yv67+PXB39X/OvxX/qX7N8n33N/dL7/8qj8PJX5XPpP5Lf2X///XH/B/1X+vfsP/Tf//9gPxb/t/cM/Sn+vfl9/cPlz6l/5l6AP4J/Tf+h/dv3/+eP0H/6D+gewR/dP8X1hXoJeWd7TH7ffsV7MP3/7Pwzr+/cqSfx/dAdMximcKUEWEoIsJQRYRM//VCK1PJtiF2JwNrsPOUEWEoCGHViAV94dFqpoPmP0HlJY3RtYOdAm+4zgBjLhG5Ne6i0Dk8kEsJbDlSaxVLZ8wMyVjowpPSXMxXSj8T5aWwleR62dGdan7EmYTSaTMWvZu6jtYDCRrj3/B3mZmxS2L6oQ6iYQ6MxDnq3KKJ4+BRW5RRPPRmIc9W5Q5UmYQ6MxDnqyfoLBa13zaG8ewrMo9tJbpRKXbmiTMkLghaxOZxCg7b7BFBxPTDThpLFGxz6p6tyx75W5W9fRA2uZccpYX/LFwnKpMwmk0mYozVo0KyWMQruTXuos7OsCsVAtKWVz7k07VXr2ZuzHk1Dfo7tr7zod50O8dJEyWemOe38SaTMY8x/fWyaie4eQY+qLCI30HO3AOe36A7RsM95VNOwdMYKP03+J6YUMtHkJKLPa3YDnq/qernfOpQCzBFMeGg0oXtXdYjhL++j2DSbnlyv63k86y89SdlgqlUodJCqWzERb7VXi6NC5evdbXVdPnvMxpoWrLXpv1L41XbAaMx4IgxfBZPBmwOwZYHphmg0lisvMRLIUIdLM4M9YyPOeIAtvOh3nQ7zodyV59PiZ6t4bq3Kn4KXzwg1wYHXZefApjVexrqvFankCQGzyueXKlFlgotnJ21L6dENfq3LHvlbnD550MuOuQ2kcUTYckreinNwZiXk0mls8qTQNzQaOHSRcdKXpYQD/RCSDCNemIjewqwhypbPKkzMi9bN8OBvKtyuxYj2IEcDYck6kFNYBp0OVLZ5UmepEkGCpYQzCZIS7wGIYHpFJIwC8M9YCE0mYRZK+i9PdnMA7d5pMwmk0mssY98IY64IZiU9hySzZbbc1r6wFNg2EOe3556t04IrCTgpPbSCHPb+JNJl/9TJ4msT5ShypNYqls/gDWGZnY4nphpukahs894j57KM0mYRAdxDoZqSYoqU23NblnV30Oyw4dKkzCaTc+vfJNbm2B4mtEmYRAdxDnq3hzMQ56tyhxgAP7/TAeeFIR6ozPVoUHImdkvrAlU4gN96HJIw+v0t1UsQN+y+jsQ5lgYCBE9bmFIv06GiwHu0VXIB7tFaXdSHqTQVUiy/upFrEh5x1cDteAPBj993jNTf8iSsOiInE06fWP0dDijl+gOFnWkTtdc2+9xfPwV5+80CQCdQ9PzzmgMvZ1dDLk9o17H/oHI80JR0bxNdmPJB0BtpNAw4vdNqyb9qwSWJP7HExj+DSeji0/50T6g4f/OuBGw8v0/KaYgFyswGmPsVU1SS9jx8oWPPC9XZ0KOjCjwxlWbROJENQ7FqennL9cSw+mjulpXil3SvavVB3xseau96PbfAiFype/5oK4arEI5F0271lq5OUoopLUDqE1e/IFpZwMGctlf7b03nHSkdZ1yDcca5doB5+v//Zphw32RI/ccpBEnD/maqyAAy9toCH/CIkaeDCL+Ulz574EL1hPoibHPdvR1Af8x6YQnkRa1pPozzRs/84979YfgVDcBCiW1YAowM5SxjUPl8xCilIvLrlHJ/xDCHMWFy9VLqg+UdGK3NAnDTHgE39kPPYOWtsE/4QamGxnTWgF2FRLRJyXdlI58eep9Wm8t3ax3C2bUywCazLOigD4JSU6fS2kty7CHD7JXIACS/TCC2DWSSt7NRnZD6QU96klEPB5oBd2M3SUndJc+cZDaQLlxs2RQtTl4IxiYMjTO9wAAAIz0NdzNnX+xnHU9GWLxxrfEm8MaEazLO/XiLRDdZBu84gIN9LCcORVL2o1IIkEPWtllDXEV0nWoPXK18mlBO/ckoQwXHz5jJlfK8NHeLz1rVzEOf4AgFgLqOY+euVeGDR7BRBIRAXw5WuIdA2Q8B9dtf66HgFa7jbLT89NYHGhQy9VZGafek9u+YDXNxvC6Pwnkp94zN6joV2nkVc7UvUbu76v145RmC9A5D/N4K5BvVzMNFDciBpsaAY3d5cTG9QLQjXwCkWyWIxwer5CMTtCGD2Q3bPNAPld9tgm/5TRWbMSuZjYPyGDuG7k7brsiQB9wG0dL4QY8yfGsajPyiO8qiYysLfaaDOXWoS+B9RfEJP/QfYfjv6gwqID9oRtxpJHZY3p4aq4BIuCznj1lWfPwFku1y0tllUrvGTaPKRTkeJrRTr2bW8JdZjIUtlJv1YIL2amuoHTPuPpL+DcfgZUlAsDuXYF65HefwP99zajvpIIdRM6p8DvNdhgrVjajMrcwbHD5N8JfVOHr4AOKykDaj99GPK6ePVLdwQ+Fl0CEvmZ5yAvxJXdO2XUOiTDWOulwVkcVeKoDSZhPNN++sHZHNMsvki22SUI8ssAWI/TXSHu7cPtkHRPVqTb9tKY9Dbk0CyZam0TqNu3VxmQe/brF20GmBg+YC2UAHUjjTa0/2AcrrdIXgBgA05k94tqbdkypZZcxeD8vrbe9eIqYppeDOnapJyPvfHijC4FutUnuThfpF1PhYGdDXDttvUiWK5NFHZKEbmr44kgO5uaMFpakhasrUEqHmP3g5eJRDLjC4M/F171OLl6hnSmfFMbnWYJdKUveTIgNJL+bNzi6y4JLVt8F/Kh4TZdhVJYD8lvNb7wgjR8tTbHvyG3bOzkfZ3zef4q0PdHbxbPx4JMVRtPayHk12Qk/dx7N2bZVIUoGT5AJYBnJwrr2tYXnbpDsRBUpXC9EX+AQxv6Dc7lAppFQNwHX/ivQCx6Emfp44KtjukM/cLpqFuidFEYEzfEBgGDKtGP16yofyjqD+4HPuvS9bNoiGOKT2/i3/0gsEn13Bc8Pl+ug4Hk6V0wiRO30vV8pWn4CAkzQvy8zX8ggLJ65hvHvB+ZBEcHsA41DB2zwefgjdJvzzowijk8AmcdNp4umG3gAHPJWgHuj/0CttEfn7JfXR5WAtObR1Grb7FXZ7d1Hcj3ChtSF+Nud2zMV7gTfPFB1bDcNXpGcDyKO6RtM5Tc1i6ftTPLWzOrBCuA3GOB81jeKyw5zjggED6sNKow4gVTYluXoRAfKiofZMk9ujtEg+8CBzXNM+SUIE5tCYeUPHsx8mnVlXRt4a4PrG8tQY3RBXAteSVimL+9U5TiyTHEKZ7NZkwoesOz70zjZbmcevY+8Qirj7VpafJf4gaRokt5Jyd/81x+XCz7YXplTbp04xz474VMOD8bLrVTF4gm/ngcdcm8Z/XLp9bhJm5mKUPz+0dzZOJD9oZsFIe4s5GCzls7Sf3TeRgAoJ631x5Zv1glFTJWnOH0Zj8oR/NbgZElaG2tjxPW5OeXne9IDRhUiwuvBXfmexh4PiONHaqst7sgbvom7kfIEe0gOgvVD2yHFFUNiqSgN1iyTnI+C/QACvilwoO+OO/WcUWQsCAdIrfcZ0cQSAz3sZrnhwWrMq4Iti4ue4NKZASDZx6gcwIrmxvIM0lEnLWUMUkJsryW2d3x0M59C8JLXEA5NnSMUAw1a7dK0ReGaqzH/bpRVOD2NRNefGnVATs7at4A8rUr17h4TZ0kTpcXI2GzTNO4BDvtCST+u8ofCYG/bpkb3bgsqrJpcxAT6CvSHv6p6L0g5p1DuxjTR4TGEpJv3vdDJ/CkWq0QBMcQ/8tM4d67GbRntn2qDVPO5RncRuXj3zAADyddEBW9CeGo68cHf41/FhzLWNgZ16FIhQACiKv/Ia+EunSrpaFP1njEtVf/LXiN9nefggZedH+6WSWyWFnsGgsYffrL/irgOp7UAnuGhPSxqt0blbcs3hs84WauRw3butLItvlQv54vEBmCcJSrdzdw3OYCvbK2+JeSmLWWSaVZAcpU5WESISGBjj8V2O6uQnqTP4H1EExlYCADrlzYAcziDl53kEFxQ5fpAzjP8jAATU0Q0Sd81BX202WROBQNyHHJ3l2PCAmkVGKPLgz2KrnlC9mkp5pEuGEV5BB/kkBDGAAAA" width="600" height="964" alt="Simulated gel lane of a Dual-colour prestained ladder" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#prot_dual" title="Copy a link to this ladder">Dual-colour prestained ladder</a></h3>
+        <p class="range">10 – 250 kDa · SDS-PAGE</p>
+        <p class="meta">10 bands &middot; highlighted bands: 75, 25</p>
+      </article>
+      <article class="card" data-fam="prot" id="prot_un"
+               data-min="10" data-max="200"
+               data-unit="kDa" data-sizes="200,150,100,85,60,50,40,30,25,20,15,10">
+        <div class="vis">
+          <figure class="v v-map"><svg class="map" viewBox="0 0 244 392" role="img" aria-label="Band map of a Unstained protein marker, 200 to 10 kDa"><rect class="lane" x="9" y="16" width="46" height="342" rx="3"/><line class="grid" x1="9" y1="358.0" x2="55" y2="358.0"/><line class="grid" x1="9" y1="95.1" x2="55" y2="95.1"/><rect class="band" data-sz="200" x="12" y="13.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="16.0" x2="63" y2="16.0"/><text class="sz" data-sz="200" x="67" y="20.0">200</text><rect class="band" data-sz="150" x="12" y="46.7" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="48.8" x2="63" y2="48.8"/><text class="sz" data-sz="150" x="67" y="52.8">150</text><rect class="band" data-sz="100" x="12" y="93.0" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="95.1" x2="63" y2="95.1"/><text class="sz" data-sz="100" x="67" y="99.1">100</text><rect class="band" data-sz="85" x="12" y="111.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="113.7" x2="63" y2="113.7"/><text class="sz" data-sz="85" x="67" y="117.7">85</text><rect class="band" data-sz="60" x="12" y="151.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="153.4" x2="63" y2="153.4"/><text class="sz" data-sz="60" x="67" y="157.4">60</text><rect class="band" data-sz="50" x="12" y="172.2" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="174.3" x2="63" y2="174.3"/><text class="sz" data-sz="50" x="67" y="178.3">50</text><rect class="band" data-sz="40" x="12" y="197.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="199.7" x2="63" y2="199.7"/><text class="sz" data-sz="40" x="67" y="203.7">40</text><rect class="band" data-sz="30" x="12" y="230.5" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="232.6" x2="63" y2="232.6"/><text class="sz" data-sz="30" x="67" y="236.6">30</text><rect class="band" data-sz="25" x="12" y="251.3" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="253.4" x2="63" y2="253.4"/><text class="sz" data-sz="25" x="67" y="257.4">25</text><rect class="band" data-sz="20" x="12" y="276.8" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="278.9" x2="63" y2="278.9"/><text class="sz" data-sz="20" x="67" y="282.9">20</text><rect class="band" data-sz="15" x="12" y="309.6" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="311.7" x2="63" y2="311.7"/><text class="sz" data-sz="15" x="67" y="315.7">15</text><rect class="band" data-sz="10" x="12" y="355.9" width="40" height="4.2" rx="1"/><line class="lead" x1="55" y1="358.0" x2="63" y2="358.0"/><text class="sz" data-sz="10" x="67" y="362.0">10</text><text class="axis" x="32.0" y="384" text-anchor="middle">log scale</text><g class="ruler" aria-hidden="true"><line class="rl" x1="9" y1="0" x2="55" y2="0"/><rect class="rlbg" x="150" y="-10" width="62" height="20" rx="4"/><text class="rlt" x="156" y="4.5">-</text></g></svg><figcaption>band map</figcaption></figure>
+          <figure class="v v-gel"><img src="data:image/webp;base64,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" width="600" height="964" alt="Simulated gel lane of a Unstained protein marker" loading="lazy" decoding="async"><figcaption>on the gel</figcaption></figure>
+        </div>
+        <h3><a class="perma" href="#prot_un" title="Copy a link to this ladder">Unstained protein marker</a></h3>
+        <p class="range">10 – 200 kDa · SDS-PAGE</p>
+        <p class="meta">12 bands &middot; highlighted bands: none</p>
+      </article></div>
+    </section>
+</main>
+
+<button class="to-top" id="totop" type="button" aria-label="Back to top" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+<div class="cmp-bar" id="cmpBar" hidden>
+  <span id="cmpCount">0 selected</span>
+  <button type="button" class="go" id="cmpOpenBtn">Compare</button>
+  <button type="button" class="clr" id="cmpClearBtn">Clear</button>
+</div>
+<div class="cmp-modal" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle" hidden>
+  <div class="cmp-dialog">
+    <div class="cmp-dialog-head">
+      <h3 id="cmpTitle">Side-by-Side Ladder Comparison (shared log scale)</h3>
+      <button type="button" class="tool-btn" id="cmpCloseBtn">Close</button>
+    </div>
+    <div id="cmpBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" aria-live="polite" id="live"></p>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chips = [].slice.call(document.querySelectorAll(".chip"));
+  var cards = [].slice.call(document.querySelectorAll(".card"));
+  var sections = [].slice.call(document.querySelectorAll(".fam"));
+  var live = document.getElementById("live");
+  var here = document.getElementById("here");
+  var toast = document.getElementById("toast");
+  var find = document.getElementById("find");
+  var hint = document.getElementById("findhint");
+  var total = cards.length;
+
+  /* ---------------------------------------------------------------- filter */
+  function applyFilter(f, opts) {
+    opts = opts || {};
+    chips.forEach(function (c) {
+      c.setAttribute("aria-pressed", String(c.dataset.filter === f));
+      c.tabIndex = c.dataset.filter === f ? 0 : -1;
+    });
+    cards.forEach(function (card) {
+      var show = f === "all" || card.dataset.fam === f;
+      card.hidden = !show;
+      if (show) card.classList.add("in");   // never leave a re-shown card stuck at opacity 0
+    });
+    sections.forEach(function (s) {
+      s.hidden = !s.querySelector(".card:not([hidden])");
+    });
+    if (!opts.silent) {
+      var n = cards.filter(function (c) { return !c.hidden; }).length;
+      var label = f === "all" ? "all ladders" : f.toUpperCase();
+      live.textContent = "Showing " + n + " " + label;
+    }
+    if (!opts.noHash) {
+      var url = location.pathname + location.search + (f === "all" ? "" : "#" + f);
+      history.replaceState(null, "", url);
+    }
+    if (find.value) runSearch();   // keep search state consistent with the filter
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      applyFilter(c.dataset.filter);
+    });
+    c.addEventListener("keydown", function (e) {
+      var i = chips.indexOf(c), n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = chips[(i + 1) % chips.length];
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = chips[(i - 1 + chips.length) % chips.length];
+      if (e.key === "Home") n = chips[0];
+      if (e.key === "End") n = chips[chips.length - 1];
+      if (n) { e.preventDefault(); n.focus(); applyFilter(n.dataset.filter); }
+    });
+  });
+
+  /* ---------------------------------------------------------------- search */
+  function parseSize(raw) {
+    var s = raw.trim().toLowerCase().replace(/,/g, "");
+    var m = s.match(/^([0-9]*\.?[0-9]+)\s*(k|m)?\s*(bp|nt|kda|da|b)?$/);
+    if (!m) return null;
+    var v = parseFloat(m[1]);
+    if (m[2] === "k") v *= 1000;
+    if (m[2] === "m") v *= 1000000;
+    return v > 0 ? v : null;
+  }
+
+  function runSearch() {
+    var q = parseSize(find.value);
+    var hi = document.querySelectorAll(".map .band.hit, .map .sz.hit");
+    [].forEach.call(hi, function (el) { el.classList.remove("hit"); });
+    hint.innerHTML = "Type a size to dim the ladders that don&rsquo;t have it.";
+    if (!q) {
+      cards.forEach(function (c) { c.classList.remove("dim"); });
+      return;
+    }
+    var TOL = 0.05, hits = 0;
+    cards.forEach(function (card) {
+      var sizes = card.dataset.sizes.split(",").map(Number);
+      var match = sizes.some(function (s) { return Math.abs(s - q) / q <= TOL; });
+      card.classList.toggle("dim", !match);
+      if (match) {
+        hits++;
+        [].forEach.call(card.querySelectorAll("[data-sz]"), function (el) {
+          if (Math.abs(+el.dataset.sz - q) / q <= TOL) el.classList.add("hit");
+        });
+      }
+    });
+    hint.innerHTML = hits
+      ? "<b>" + hits + "</b> of " + total + " ladders have a band within 5% of " + q.toLocaleString() + "."
+      : "No ladder here has a band within 5% of " + q.toLocaleString() + ".";
+    live.textContent = hint.textContent;
+  }
+  if (find) {
+    find.addEventListener("input", function () {
+      if (find.value) applyFilter("all", { noHash: true, silent: true });
+      runSearch();
+    });
+  }
+
+  /* ------------------------------------------------------- hover ruler */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var VBH = 392, TOP = 16, BOT = 358;
+    cards.forEach(function (card) {
+      var svg = card.querySelector(".map");
+      var ruler = svg && svg.querySelector(".ruler");
+      if (!ruler) return;
+      var lo = +card.dataset.min, hiD = +card.dataset.max, unit = card.dataset.unit;
+      var lhi = Math.log10(hiD), llo = Math.log10(lo), rng = lhi - llo;
+      var label = ruler.querySelector(".rlt");
+      var box = ruler.querySelector(".rlbg");
+
+      function move(e) {
+        var r = svg.getBoundingClientRect();
+        var y = (e.clientY - r.top) / r.height * VBH;
+        y = Math.max(TOP, Math.min(BOT, y));
+        var size = Math.pow(10, lhi - rng * (y - TOP) / (BOT - TOP));
+        var txt = size >= 1000 ? Math.round(size).toLocaleString()
+                : size >= 10 ? Math.round(size)
+                : size.toFixed(1);
+        label.textContent = "\u2248" + txt + " " + unit;
+        box.setAttribute("width", Math.min(88, Math.max(62, 16 + label.textContent.length * 5.2)));
+        ruler.setAttribute("transform", "translate(0," + y.toFixed(1) + ")");
+      }
+      svg.addEventListener("pointerenter", function (e) { ruler.classList.add("on"); move(e); });
+      svg.addEventListener("pointermove", move);
+      svg.addEventListener("pointerleave", function () { ruler.classList.remove("on"); });
+    });
+  }
+
+  /* ------------------------------------------------------------- permalink */
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(function () { toast.classList.remove("show"); }, 1900);
+  }
+  document.querySelectorAll(".perma").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var url = location.origin + location.pathname + a.getAttribute("href");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        e.preventDefault();
+        navigator.clipboard.writeText(url).then(function () {
+          showToast("Link copied");
+          history.replaceState(null, "", a.getAttribute("href"));
+          var target = document.getElementById(a.getAttribute("href").slice(1));
+          if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        }).catch(function () { location.hash = a.getAttribute("href"); });
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------- scrollspy */
+  if ("IntersectionObserver" in window && here) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var t = en.target.querySelector("h2");
+          here.textContent = t ? t.textContent.replace(" ladders", "") : "";
+        }
+      });
+    }, { rootMargin: "-46% 0px -50% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ------------------------------------------------------------ back to top */
+  var toTop = document.getElementById("totop");
+  function onScroll() {
+    var show = window.scrollY > 500;
+    toTop.hidden = false;
+    toTop.classList.toggle("show", show);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+
+  /* ------------------------------------------------------- staggered reveal */
+  if ("IntersectionObserver" in window && !reduce) {
+    var reveal = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var sibs = [].slice.call(el.parentNode.children).indexOf(el);
+        el.style.transitionDelay = Math.min(sibs, 3) * 60 + "ms";
+        el.classList.add("in");
+        obs.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    cards.forEach(function (c) { reveal.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add("in"); });
+  }
+
+  /* ------------------------------------------------------------- deep link */
+  var start = (location.hash || "").replace("#", "");
+  if (["dna", "rna", "prot"].indexOf(start) > -1) {
+    applyFilter(start, { silent: true });
+  } else {
+    chips[0].tabIndex = 0;
+    chips.slice(1).forEach(function (c) { c.tabIndex = -1; });
+  }
+
+  /* -------------------------------------- parent dark-mode sync (ShodhaAstra) */
+  function syncTheme() {
+    var dark = false;
+    try {
+      if (window.parent && window.parent !== window && window.parent.document && window.parent.document.documentElement) {
+        dark = window.parent.document.documentElement.classList.contains("dark");
+      } else {
+        dark = localStorage.getItem("shodhaastra_theme") === "dark";
+      }
+    } catch (_) {
+      try { dark = localStorage.getItem("shodhaastra_theme") === "dark"; } catch (__) {}
+    }
+    document.documentElement.classList.toggle("dark", dark);
+  }
+  syncTheme();
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      new MutationObserver(syncTheme).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+  } catch (_) {}
+  window.addEventListener("storage", function (e) { if (e.key === "shodhaastra_theme") syncTheme(); });
+
+  /* ----------------------------------------------- gel view mode toggle */
+  var gelViewSeg = document.getElementById("gelViewSeg");
+  if (gelViewSeg) {
+    gelViewSeg.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-gview]");
+      if (!btn) return;
+      var v = btn.dataset.gview;
+      document.documentElement.setAttribute("data-gel", v);
+      gelViewSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    });
+  }
+
+  /* -------------------------------- recommended gel % badge + compare chips */
+  function recGelText(card) {
+    var fam = card.dataset.fam, lo = +card.dataset.min, hi = +card.dataset.max;
+    if (fam === "prot") {
+      if (lo <= 5) return "Rec: 4–20% / 12–15% SDS-PAGE";
+      if (hi >= 200) return "Rec: 6–10% / 4–12% SDS-PAGE";
+      return "Rec: 8–12% SDS-PAGE";
+    }
+    if (fam === "rna") return "Rec: 1.0–1.5% denaturing gel";
+    if (hi <= 1000) return "Rec: 2.0–3.0% agarose";
+    if (hi <= 2000) return "Rec: 1.5–2.0% agarose";
+    if (hi <= 5000) return "Rec: 1.0–1.5% agarose";
+    return "Rec: 0.7–1.0% agarose";
+  }
+  var cmpIds = [];
+  var cmpBar = document.getElementById("cmpBar");
+  var cmpCount = document.getElementById("cmpCount");
+  var cmpModal = document.getElementById("cmpModal");
+  var cmpBody = document.getElementById("cmpBody");
+  function updateCmpBar() {
+    if (!cmpBar) return;
+    cmpBar.hidden = cmpIds.length === 0;
+    if (cmpCount) cmpCount.textContent = cmpIds.length + " selected (max 3)";
+    cards.forEach(function (c) {
+      var b = c.querySelector(".cmp-btn");
+      if (b) {
+        var on = cmpIds.indexOf(c.id) > -1;
+        b.classList.toggle("active", on);
+        b.textContent = on ? "✓ Comparing" : "+ Compare";
+      }
+    });
+  }
+  cards.forEach(function (card) {
+    var foot = document.createElement("div");
+    foot.className = "card-foot-row";
+    var rec = document.createElement("span");
+    rec.className = "gel-rec";
+    rec.textContent = recGelText(card);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cmp-btn";
+    btn.textContent = "+ Compare";
+    btn.addEventListener("click", function () {
+      var idx = cmpIds.indexOf(card.id);
+      if (idx > -1) cmpIds.splice(idx, 1);
+      else if (cmpIds.length < 3) cmpIds.push(card.id);
+      else showToast("Select up to 3 ladders to compare.");
+      updateCmpBar();
+    });
+    foot.appendChild(rec);
+    foot.appendChild(btn);
+    card.appendChild(foot);
+  });
+  function openCompare() {
+    if (cmpIds.length < 2) { showToast("Select at least 2 ladders to compare."); return; }
+    var sel = cmpIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var unitSet = sel.map(function (c) { return c.dataset.unit; });
+    var sameUnit = unitSet.every(function (u) { return u === unitSet[0]; });
+    if (!sameUnit) { showToast("Compare ladders with the same unit (e.g. all bp or all kDa)."); return; }
+    var lo = Math.min.apply(null, sel.map(function (c) { return +c.dataset.min; }));
+    var hi = Math.max.apply(null, sel.map(function (c) { return +c.dataset.max; }));
+    var llo = Math.log10(lo), lhi = Math.log10(hi), rng = Math.max(0.001, lhi - llo);
+    var colW = 190, padL = 24, padT = 38, H = 430, bot = H - 24;
+    var W = padL + sel.length * colW + 16;
+    var colors = ["#4f46e5", "#0891b2", "#e0561a"];
+    var sy = function (sz) { return padT + ((lhi - Math.log10(sz)) / rng) * (bot - padT); };
+    var parts = [];
+    sel.forEach(function (card, idx) {
+      var x = padL + idx * colW;
+      var title = (card.querySelector("h3") || {}).textContent || card.id;
+      var sizes = card.dataset.sizes.split(",").map(Number);
+      parts.push('<text x="' + (x + 28) + '" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + colors[idx] + '">' + title.slice(0, 20) + '</text>');
+      parts.push('<rect x="' + (x + 6) + '" y="' + padT + '" width="44" height="' + (bot - padT) + '" rx="4" fill="var(--lane)" stroke="var(--line)"/>');
+      var lastY = -999;
+      sizes.forEach(function (sz) {
+        var yy = sy(sz);
+        parts.push('<rect x="' + (x + 9) + '" y="' + (yy - 2).toFixed(1) + '" width="38" height="4" rx="1" fill="' + colors[idx] + '"/>');
+        if (Math.abs(yy - lastY) >= 10) {
+          var lbl = sz >= 1000 ? sz.toLocaleString() : sz;
+          parts.push('<text x="' + (x + 56) + '" y="' + (yy + 3.5).toFixed(1) + '" font-size="9.5" font-family="ui-monospace,monospace" fill="var(--body)">' + lbl + ' ' + card.dataset.unit + '</text>');
+          lastY = yy;
+        }
+      });
+    });
+    cmpBody.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;">' + parts.join("") + '</svg>';
+    cmpModal.hidden = false;
+  }
+  if (document.getElementById("cmpOpenBtn")) document.getElementById("cmpOpenBtn").addEventListener("click", openCompare);
+  if (document.getElementById("cmpClearBtn")) document.getElementById("cmpClearBtn").addEventListener("click", function () { cmpIds = []; updateCmpBar(); });
+  if (document.getElementById("cmpCloseBtn")) document.getElementById("cmpCloseBtn").addEventListener("click", function () { cmpModal.hidden = true; });
+  if (cmpModal) cmpModal.addEventListener("click", function (e) { if (e.target === cmpModal) cmpModal.hidden = true; });
+
+  /* -------------------------------------------- custom sample band overlay */
+  var sampleInput = document.getElementById("sampleBands");
+  function renderSampleOverlay() {
+    var ns = "http://www.w3.org/2000/svg";
+    cards.forEach(function (card) {
+      var svg = card.querySelector(".map");
+      if (!svg) return;
+      var old = svg.querySelector(".sample-ov");
+      if (old) old.remove();
+    });
+    if (!sampleInput || !sampleInput.value.trim()) return;
+    var vals = sampleInput.value.split(/[\s,;]+/).map(parseSize).filter(Boolean);
+    if (!vals.length) return;
+    var TOP = 16, BOT = 358;
+    cards.forEach(function (card) {
+      var svg = card.querySelector(".map");
+      if (!svg) return;
+      var lo = +card.dataset.min, hi = +card.dataset.max, unit = card.dataset.unit;
+      var llo = Math.log10(lo), lhi = Math.log10(hi), rng = lhi - llo;
+      var g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "sample-ov");
+      vals.forEach(function (v) {
+        if (v < lo * 0.9 || v > hi * 1.1) return;
+        var y = TOP + ((lhi - Math.log10(Math.max(lo, Math.min(hi, v)))) / rng) * (BOT - TOP);
+        var line = document.createElementNS(ns, "line");
+        line.setAttribute("class", "sm-line");
+        line.setAttribute("x1", "7"); line.setAttribute("x2", "57");
+        line.setAttribute("y1", y.toFixed(1)); line.setAttribute("y2", y.toFixed(1));
+        var txtStr = (v >= 1000 ? Math.round(v).toLocaleString() : v) + " " + unit;
+        var pw = Math.max(46, txtStr.length * 5.2 + 8);
+        var pill = document.createElementNS(ns, "rect");
+        pill.setAttribute("class", "sm-pill");
+        pill.setAttribute("x", (240 - pw).toFixed(1)); pill.setAttribute("y", (y - 7.5).toFixed(1));
+        pill.setAttribute("width", pw.toFixed(1)); pill.setAttribute("height", "15"); pill.setAttribute("rx", "3");
+        var txt = document.createElementNS(ns, "text");
+        txt.setAttribute("class", "sm-txt");
+        txt.setAttribute("x", (240 - pw / 2).toFixed(1)); txt.setAttribute("y", (y + 3).toFixed(1));
+        txt.setAttribute("text-anchor", "middle");
+        txt.textContent = txtStr;
+        g.appendChild(line); g.appendChild(pill); g.appendChild(txt);
+      });
+      if (g.childNodes.length) svg.appendChild(g);
+    });
+  }
+  if (sampleInput) sampleInput.addEventListener("input", renderSampleOverlay);
+
+  /* ---------------------------------------- gel photo size estimator drawer */
+  var btnCalib = document.getElementById("btnCalibToggle");
+  var calibDrawer = document.getElementById("calibDrawer");
+  var calibLadder = document.getElementById("calibLadder");
+  var calibRows = document.getElementById("calibRows");
+  var calibUnknown = document.getElementById("calibUnknown");
+  var calibResult = document.getElementById("calibResult");
+  var calibR2 = document.getElementById("calibR2");
+  var calibChart = document.getElementById("calibChart");
+  if (calibLadder) {
+    calibLadder.innerHTML = cards.map(function (c) {
+      var t = (c.querySelector("h3") || {}).textContent || c.id;
+      return '<option value="' + c.id + '">' + t + ' (' + c.dataset.min + '–' + c.dataset.max + ' ' + c.dataset.unit + ')</option>';
+    }).join("");
+  }
+  function buildCalibInputs() {
+    var card = document.getElementById(calibLadder.value);
+    if (!card || !calibRows) return;
+    var sizes = card.dataset.sizes.split(",").map(Number).slice(0, 12);
+    calibRows.innerHTML = sizes.map(function (sz) {
+      var lbl = sz >= 1000 ? sz.toLocaleString() : sz;
+      return '<label class="calib-row">' + lbl + ' ' + card.dataset.unit +
+        '<input class="calib-in calib-dist" type="number" step="any" min="0" data-sz="' + sz + '" placeholder="dist."></label>';
+    }).join("");
+    calibRows.querySelectorAll(".calib-dist").forEach(function (inp) { inp.addEventListener("input", computeCalib); });
+    computeCalib();
+  }
+  function computeCalib() {
+    var card = document.getElementById(calibLadder.value);
+    if (!card) return;
+    var pts = [];
+    calibRows.querySelectorAll(".calib-dist").forEach(function (inp) {
+      var d = parseFloat(inp.value);
+      if (isFinite(d) && d >= 0) pts.push({ x: d, y: Math.log10(+inp.dataset.sz), sz: +inp.dataset.sz });
+    });
+    if (pts.length < 2) {
+      calibResult.textContent = "-";
+      calibR2.textContent = "Enter 2+ band distances to fit curve";
+      calibChart.innerHTML = "";
+      return;
+    }
+    var n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    pts.forEach(function (p) { sx += p.x; sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y; });
+    var den = n * sxx - sx * sx;
+    if (Math.abs(den) < 1e-12) { calibResult.textContent = "-"; calibR2.textContent = "Need distinct distances"; return; }
+    var m = (n * sxy - sx * sy) / den;
+    var b = (sy - m * sx) / n;
+    var yMean = sy / n, ssTot = 0, ssRes = 0;
+    pts.forEach(function (p) { var fit = m * p.x + b; ssTot += Math.pow(p.y - yMean, 2); ssRes += Math.pow(p.y - fit, 2); });
+    var r2 = ssTot > 0 ? 1 - ssRes / ssTot : 1;
+    var u = parseFloat(calibUnknown.value);
+    if (isFinite(u) && u >= 0) {
+      var est = Math.pow(10, m * u + b);
+      var fmtEst = est >= 1000 ? Math.round(est).toLocaleString() : est >= 10 ? est.toFixed(1) : est.toFixed(2);
+      calibResult.textContent = fmtEst + " " + card.dataset.unit;
+    } else {
+      calibResult.textContent = "-";
+    }
+    calibR2.textContent = "R² = " + r2.toFixed(4) + " (" + n + " bands)";
+    var W = 280, H = 155, pL = 32, pR = 12, pT = 12, pB = 24;
+    var xs = pts.map(function (p) { return p.x; }).concat(isFinite(u) && u >= 0 ? [u] : []);
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    if (maxX === minX) maxX = minX + 1;
+    var ys = pts.map(function (p) { return p.y; }).concat(isFinite(u) && u >= 0 ? [m * u + b] : []);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    if (maxY === minY) maxY = minY + 1;
+    var px = function (x) { return pL + ((x - minX) / (maxX - minX)) * (W - pL - pR); };
+    var py = function (y) { return pT + ((maxY - y) / (maxY - minY)) * (H - pT - pB); };
+    var dots = pts.map(function (p) { return '<circle cx="' + px(p.x).toFixed(1) + '" cy="' + py(p.y).toFixed(1) + '" r="3.5" fill="#4f46e5"/>'; }).join("");
+    var unk = (isFinite(u) && u >= 0) ? '<circle cx="' + px(u).toFixed(1) + '" cy="' + py(m * u + b).toFixed(1) + '" r="4.5" fill="#e0561a"/>' : "";
+    calibChart.innerHTML =
+      '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (H - pB) + '" stroke="var(--muted)"/>' +
+      '<line x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '" stroke="var(--muted)"/>' +
+      '<line x1="' + px(minX).toFixed(1) + '" y1="' + py(m * minX + b).toFixed(1) + '" x2="' + px(maxX).toFixed(1) + '" y2="' + py(m * maxX + b).toFixed(1) + '" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+      dots + unk +
+      '<text x="' + ((pL + W - pR) / 2) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="var(--muted)">Distance</text>' +
+      '<text x="10" y="' + ((pT + H - pB) / 2) + '" font-size="9" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 10 ' + ((pT + H - pB) / 2) + ')">log₁₀(size)</text>';
+  }
+  if (btnCalib && calibDrawer) {
+    btnCalib.addEventListener("click", function () {
+      var open = calibDrawer.hidden;
+      calibDrawer.hidden = !open;
+      btnCalib.classList.toggle("active", open);
+      btnCalib.setAttribute("aria-expanded", String(open));
+      if (open && !calibRows.children.length) buildCalibInputs();
+    });
+  }
+  if (document.getElementById("calibClose")) {
+    document.getElementById("calibClose").addEventListener("click", function () {
+      calibDrawer.hidden = true;
+      btnCalib.classList.remove("active");
+      btnCalib.setAttribute("aria-expanded", "false");
+    });
+  }
+  if (calibLadder) calibLadder.addEventListener("change", buildCalibInputs);
+  if (calibUnknown) calibUnknown.addEventListener("input", computeCalib);
+})();
+</script>
+</body>
+</html>
