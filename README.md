@@ -4,6 +4,12 @@
 
 ShodhaAstra brings frequently used wet-lab calculations and quick bench utilities into one fast, 100% browser-based workspace. It is designed for researchers, laboratory professionals, life-science students, pharmacologists, and experimental scientists working with solutions, dilutions, formulations, buffers, cell cultures, PCR/qPCR master mixes, dose-response curves, plate maps, labels, and electrophoresis gel ladders.
 
+![Live on GitHub Pages](https://img.shields.io/badge/Live-GitHub%20Pages-4f46e5?style=flat-square&logo=github)
+![Client-Side](https://img.shields.io/badge/100%25-Client--Side-059669?style=flat-square)
+![Offline PWA](https://img.shields.io/badge/Offline-PWA%20Ready-0891b2?style=flat-square)
+![Mobile & Dark Mode](https://img.shields.io/badge/Mobile%20%26-Dark%20Mode-334155?style=flat-square)
+![Zero Ads](https://img.shields.io/badge/Ads-None%20%2F%20Free-d97706?style=flat-square)
+
 🌐 **[Open ShodhaAstra](https://researchhassle.github.io/ShodhaAstra/)**
 
 ![ShodhaAstra - All-in-One Workbench](screenshots/00-home-workbench.png)
@@ -12,28 +18,23 @@ ShodhaAstra brings frequently used wet-lab calculations and quick bench utilitie
 
 ---
 
-## 📑 Table of Contents
+## ⚡ At a Glance
 
-- [✨ What's New](#-whats-new)
-- [🧰 Tools Overview](#-tools-overview)
-  - [0. 🛠️ Workbench: Lab Tools & Bench Utilities (9 sub-tools)](#labtools)
-  - [1. 🧪 Molarity & Solution Preparation Suite](#molarity)
-  - [2. ⚖️ Moles ⇄ Grams Molecular Converter](#moles)
-  - [3. 🧫 Dilutions & Multi-Step Serial Dilution Matrix](#dilutions)
-  - [4. 🐁 In Vivo Formulation & Animal Dosing Calculator](#invivo)
-  - [5. 🧬 Chemical Formula & Molecular Weight Engine](#formula-mw)
-  - [6. 🧴 Standard Buffer & Solution Recipe Book](#buffers)
-  - [7. 🔬 Neubauer Counter & Cell Seeding Calculator](#neubauer)
-  - [8. 🧬 MasterMix - PCR, qPCR, cDNA & NGS Calculator](#mastermix)
-  - [9. 🧬 Electrophoresis Ladder Reference](#electrophoresis)
-- [🎯 Who Can Benefit?](#-who-can-benefit)
-- [🚀 Getting Started](#-getting-started)
-- [🔒 Privacy, Offline PWA & Browser-Based Design](#-privacy-offline-pwa--browser-based-design)
-- [🧮 Scientific Accuracy & Responsible Use](#-scientific-accuracy--responsible-use)
-- [☕ Support the Project](#-support-the-project)
-- [📜 License](#-license)
+| Category | Included |
+| :--- | :--- |
+| **Bench Utilities (Workbench)** | 9 integrated sub-tools (`DNA / RNA`, `Primer Tm`, `Antibody & BCA`, `Centrifuge & Culture`, `96-Well Plate`, `IC₅₀ Plotter`, `Unit Converter`, `Bench Timers`, `Bottle Label`) |
+| **Buffer Recipe Book** | **191 formulations** across 17 workflow categories with live scaling & PDF export |
+| **Electrophoresis Ladders** | **14 ladders** (7 DNA, 3 RNA, 4 Protein) with band preview, comparison & calibration curve |
+| **MasterMix Presets** | **11 editable presets** (PCR, qPCR, ddPCR, RT-qPCR, cDNA, NGS) + custom saved presets |
+| **Neubauer Counter** | Local 4-corner cell counting, floating Detection drawer & seeding for 4- to 1536-well plates |
+| **Privacy & Portability** | 100% client-side, zero uploads, offline PWA (`manifest.json` + `sw.js`), mobile & dark mode |
 
-> 📸 **Screenshots:** Screenshots under the tool sections are captured from [the live website](https://researchhassle.github.io/ShodhaAstra/).
+### Common Lab Workflows
+
+- **Planning a qPCR plate?** Design wells in [`96-Well Plate`](#labtools) → click **`Send Count → MasterMix`**.
+- **Preparing a buffer?** Search or pick a popular chip in [`Buffers`](#buffers) → scale volume → **`Save as PDF`**.
+- **Checking a gel or PCR band?** Open [`Ladders`](#electrophoresis) → type expected sizes in **`Preview my band(s)`**.
+- **Counting & seeding cells?** Load 4 corners in [`Neubauer`](#neubauer) → switch to **`Seeding`** → export PDF report.
 
 ---
 
